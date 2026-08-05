@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/hyperlum/usandthem.live
+    - /bin/cp -r * $DEPLOYPATH
