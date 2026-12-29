@@ -1,0 +1,12 @@
+name: Us and Them video
+type: module
+description: Homepage background video and configurable MP4/YouTube promo page.
+core_version_requirement: ^11
+package: Custom
+configure: usandthem_video.settings
+
+dependencies:
+  - drupal:media_library
+  - drupal:image
+  - drupal:menu_link_content
+  - klaro:klaro

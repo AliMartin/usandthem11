@@ -1,0 +1,28 @@
+<section class="content-panel promo-video" aria-labelledby="promo-video-title">
+  <h1 id="promo-video-title">{{ title }}</h1>
+  {% if subtitle %}<div class="promo-video__subtitle">{{ subtitle }}</div>{% endif %}
+  {% if provider == 'html5' %}
+    <div class="promo-video__player" data-promo-player data-provider="html5">
+      <video controls playsinline preload="metadata"{% if poster %} poster="{{ poster }}"{% endif %} aria-label="{{ title }}">
+        <source src="{{ source }}" type="{{ mime }}">
+        <p>{{ 'Your browser does not support this video.'|t }} <a href="{{ source }}">{{ 'Download the video'|t }}</a></p>
+      </video>
+    </div>
+  {% elseif provider == 'youtube' %}
+    <div class="promo-video__player" data-promo-player data-provider="youtube" data-video-id="{{ youtube_id }}" data-title="{{ title }}">
+      <div class="promo-video__consent" data-promo-consent>
+        {% if poster %}<img src="{{ poster }}" alt="" loading="lazy">{% endif %}
+        <div>
+          <p>{{ 'Allow YouTube in your cookie preferences to watch this video.'|t }}</p>
+          <button type="button" class="btn btn-primary" rel="open-consent-manager">{{ 'Cookie preferences'|t }}</button>
+        </div>
+      </div>
+      <div data-promo-youtube hidden></div>
+    </div>
+  {% else %}
+    <div class="promo-video__empty">
+      {% if poster %}<img src="{{ poster }}" alt="" loading="lazy">{% endif %}
+      <p>{{ 'Our promo video is coming soon.'|t }}</p>
+    </div>
+  {% endif %}
+</section>

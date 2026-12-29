@@ -1,0 +1,103 @@
+// Reveal the background above inner nodes, with space before the upper footer.
+body.inner-node-page {
+  main[role="main"] {
+    display: flow-root;
+    margin-top: 50vh;
+    margin-bottom: 90px;
+  }
+
+  .node--view-mode-full,
+  .site-error {
+    margin-bottom: 0;
+  }
+}
+
+.content-panel,
+.node--view-mode-full,
+.node--view-mode-teaser {
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--panel-width);
+  margin: 0 auto 2rem;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  color: $body-color;
+  // A stronger tint remains readable when backdrop filtering is unavailable.
+  // background: rgba($dark, .94);
+  border: 1px solid rgba($light, .12);
+  border-radius: .75rem;
+  box-shadow: 0 0 2rem rgba($dark, .45);
+  overflow-wrap: anywhere;
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background: var(--panel-tint);
+    -webkit-backdrop-filter: blur(var(--panel-blur));
+    backdrop-filter: blur(var(--panel-blur));
+  }
+
+  // Avoid extra space at the bottom of the body field.
+  .field--name-body > :last-child {
+    margin-bottom: 0;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+// Align Drupal's separately rendered page heading with the content panel.
+.block-page-title-block {
+  max-width: $content-panel-width;
+  margin-inline: auto;
+}
+
+// The full-node template places its page title inside the shared panel.
+.node--view-mode-full > .node__title {
+  margin-bottom: 1.5rem;
+}
+
+// Translucent stripes for editorial tables over the shared glass panels.
+.field--name-body .table-striped {
+  --bs-table-bg: transparent;
+  --bs-table-color: #{$body-color};
+  --bs-table-striped-color: #{$body-color};
+
+  > tbody > tr > * {
+    // Bootstrap's inset shadow would otherwise obscure the translucent tint.
+    box-shadow: none;
+  }
+
+  > tbody > tr:nth-child(odd) > * {
+    background-color: rgba($dark, .4);
+  }
+
+  > tbody > tr:nth-child(even) > * {
+    background-color: rgba($dark, .6);
+  }
+}
+
+
+// Article image spacing and editorial heading rhythm.
+.node--type-article.node--view-mode-full {
+  > .field--name-field-image,
+  .node__content > .field--name-field-image {
+    margin-bottom: 1rem;
+    img { border-radius: $image-border-radius; }
+  }
+
+  .field--name-body {
+    h2, h3 { margin-top: 2rem; }
+
+    .media--type-image {
+      margin-top: 2rem;
+      margin-bottom: 2rem;
+      img { border-radius: $image-border-radius; }
+    }
+  }
+}
+
+#block-usandthem11-content h2 {
+  margin-top: 3rem;
+}

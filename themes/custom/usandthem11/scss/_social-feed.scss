@@ -1,0 +1,109 @@
+// Keep Curator's responsive masonry layout; theme the cards inside this feed.
+#block-usandthem11-curator {
+
+  h2 {
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  .crt-widget {
+    font-family: $font-family-base;
+    color: $body-color;
+    background: transparent !important;
+  }
+
+  // Match the working LKB feed: the article owns the glass surface.
+  article {
+    background: var(--panel-tint) !important;
+    color: $body-color;
+    border: 1px solid rgba($light, .12) !important;
+    border-radius: .75rem;
+    box-shadow: 0 .5rem 2rem rgba($dark, .25);
+    overflow: hidden;
+    -webkit-backdrop-filter: blur(var(--panel-blur));
+    backdrop-filter: blur(var(--panel-blur));
+  }
+
+  article .crt-post-c,
+  article .crt-post-border,
+  article .crt-post-header,
+  article .crt-post-text,
+  article .crt-post-content,
+  article .crt-post-content-text,
+  article .crt-post-footer {
+    background: transparent !important;
+    color: $body-color;
+    border-color: rgba($light, .12);
+  }
+
+  article .crt-post-c,
+  article .crt-post-border {
+    border: 0 !important;
+    box-shadow: none;
+  }
+
+  article .crt-post-header {
+    border: 0 !important;
+  }
+
+  .crt-post .crt-post-text,
+  .crt-post .crt-post-title,
+  .crt-post .crt-post-fullname {
+    font-family: $font-family-base;
+    color: $body-color;
+  }
+
+  .crt-post .crt-post-text {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .crt-post .crt-post-fullname {
+    font-size: 16px;
+  }
+
+  .crt-post a {
+    color: $link-color;
+
+    &,
+    &:hover,
+    &:focus,
+    &:active {
+      text-decoration: none !important;
+    }
+
+    &:hover { color: $link-hover-color; }
+    &:focus-visible {
+      outline: 2px solid $link-color;
+      outline-offset: 3px;
+    }
+  }
+
+  .crt-post .crt-post-date,
+  .crt-post .crt-post-date a {
+    color: $text-muted;
+  }
+
+  .crt-post .crt-social-icon svg {
+    fill: currentColor;
+    color: $light;
+  }
+
+  .crt-load-more {
+    font-family: $font-family-base;
+    color: $body-color;
+    background: var(--panel-tint);
+    border: 1px solid rgba($light, .12);
+    border-radius: 2rem;
+    -webkit-backdrop-filter: blur(var(--panel-blur));
+    backdrop-filter: blur(var(--panel-blur));
+
+    &:hover { background: $surface; }
+    &:focus-visible {
+      outline: 2px solid $link-color;
+      outline-offset: 3px;
+    }
+  }
+
+  .crt-logo { color: $text-muted; }
+}

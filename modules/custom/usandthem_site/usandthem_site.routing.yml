@@ -1,0 +1,23 @@
+usandthem_site.not_found:
+  path: '/page-not-found'
+  defaults:
+    _controller: '\Drupal\usandthem_site\Controller\ErrorPageController::notFound'
+    _title: 'Page not found'
+  requirements:
+    _access: 'TRUE'
+
+usandthem_site.access_denied:
+  path: '/access-denied'
+  defaults:
+    _controller: '\Drupal\usandthem_site\Controller\ErrorPageController::accessDenied'
+    _title: 'Access denied'
+  requirements:
+    _access: 'TRUE'
+
+usandthem_site.contact:
+  path: '/contact'
+  defaults:
+    _controller: '\Drupal\usandthem_site\Controller\ContactController::build'
+    _title: 'Bookings and enquiries'
+  requirements:
+    _permission: 'access content'

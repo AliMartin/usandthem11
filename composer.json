@@ -1,0 +1,181 @@
+{
+    "name": "drupal/legacy-project",
+    "abandoned": "drupal/recommended-project",
+    "description": "Project template for Drupal projects with composer following drupal/drupal layout",
+    "type": "project",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://www.drupal.org/project/drupal",
+    "support": {
+        "docs": "https://www.drupal.org/docs/user_guide/en/index.html",
+        "chat": "https://www.drupal.org/node/314178"
+    },
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://packages.drupal.org/8"
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "jquery/fitvids",
+                "version": "1.2.0",
+                "type": "drupal-library",
+                "extra": {
+                    "installer-name": "fitvids"
+                },
+                "dist": {
+                    "url": "https://github.com/davatron5000/FitVids.js/archive/refs/tags/v1.2.0.tar.gz",
+                    "type": "tar"
+                },
+                "license": "MIT"
+            }
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "splidejs/splide",
+                "version": "4.1.4",
+                "type": "drupal-library",
+                "extra": {
+                    "installer-name": "splide"
+                },
+                "dist": {
+                    "url": "https://registry.npmjs.org/@splidejs/splide/-/splide-4.1.4.tgz",
+                    "type": "tar"
+                },
+                "license": "MIT"
+            }
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "sampotts/plyr",
+                "version": "3.8.5",
+                "type": "drupal-library",
+                "extra": {
+                    "installer-name": "plyr"
+                },
+                "dist": {
+                    "url": "https://registry.npmjs.org/plyr/-/plyr-3.8.5.tgz",
+                    "type": "tar"
+                },
+                "license": "MIT"
+            }
+        }
+    ],
+    "require": {
+        "composer/installers": "^2.3",
+        "cweagans/composer-patches": "^2.0",
+        "drupal/backup_migrate": "^5.1",
+        "drupal/bg_image_formatter": "^1.18",
+        "drupal/bootstrap5": "^4.0",
+        "drupal/core-composer-scaffold": "^11.4",
+        "drupal/core-project-message": "^11.4",
+        "drupal/core-recipe-unpack": "^11.4",
+        "drupal/core-recommended": "^11.4",
+        "drupal/core-vendor-hardening": "^11.4",
+        "drupal/fitvids": "^2.1",
+        "drupal/gtranslate": "^3.0",
+        "drupal/honeypot": "^2.2",
+        "drupal/klaro": "^3.1",
+        "drupal/pathauto": "^1.16",
+        "drupal/responsive_favicons": "^4.0",
+        "drupal/splide": "^2.0",
+        "drupal/splidebox": "^2.0",
+        "drupal/stable9": "^1.0",
+        "drupal/text_with_summary": "^1.0",
+        "drupal/webform": "^6.3",
+        "drupal/yoast_seo": "^2.2",
+        "drush/drush": "^13.8",
+        "jquery/fitvids": "^1.2",
+        "sampotts/plyr": "^3.8",
+        "splidejs/splide": "4.1.4"
+    },
+    "conflict": {
+        "drupal/drupal": "*"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true,
+            "drupal/core-composer-scaffold": true,
+            "drupal/core-recipe-unpack": true,
+            "drupal/core-project-message": true,
+            "drupal/core-vendor-hardening": true,
+            "phpstan/extension-installer": true,
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "php-http/discovery": true,
+            "php-tuf/composer-integration": true,
+            "symfony/runtime": true,
+            "cweagans/composer-patches": true
+        },
+        "sort-packages": true
+    },
+    "extra": {
+        "drupal-scaffold": {
+            "locations": {
+                "web-root": "./"
+            }
+        },
+        "installer-paths": {
+            "core": [
+                "type:drupal-core"
+            ],
+            "libraries/{$name}": [
+                "type:drupal-library"
+            ],
+            "modules/contrib/{$name}": [
+                "type:drupal-module"
+            ],
+            "profiles/contrib/{$name}": [
+                "type:drupal-profile"
+            ],
+            "themes/contrib/{$name}": [
+                "type:drupal-theme"
+            ],
+            "drush/Commands/contrib/{$name}": [
+                "type:drupal-drush"
+            ],
+            "modules/custom/{$name}": [
+                "type:drupal-custom-module"
+            ],
+            "profiles/custom/{$name}": [
+                "type:drupal-custom-profile"
+            ],
+            "themes/custom/{$name}": [
+                "type:drupal-custom-theme"
+            ]
+        },
+        "drupal-core-project-message": {
+            "include-keys": [
+                "homepage",
+                "support"
+            ],
+            "post-create-project-cmd-message": [
+                "<bg=blue;fg=white>                                                         </>",
+                "<bg=blue;fg=white>  Congratulations, you\u2019ve installed the Drupal codebase  </>",
+                "<bg=blue;fg=white>  from the drupal/legacy-project template!               </>",
+                "<bg=blue;fg=white>                                                         </>",
+                "",
+                "<bg=yellow;fg=black>Next steps</>:",
+                "  * Install the site: https://www.drupal.org/docs/installing-drupal",
+                "  * Read the user guide: https://www.drupal.org/docs/user_guide/en/index.html",
+                "  * Get support: https://www.drupal.org/support",
+                "  * Get involved with the Drupal community:",
+                "      https://www.drupal.org/getting-involved",
+                "  * Remove the plugin that prints this message:",
+                "      composer remove drupal/core-project-message"
+            ]
+        },
+        "patches": {
+            "drupal/yoast_seo": [
+                {
+                    "description": "Drupal #3560779: fix native DOM contenteditable initialization",
+                    "url": "patches/yoast_seo-3560779-5.patch",
+                    "depth": 1
+                }
+            ]
+        }
+    }
+}

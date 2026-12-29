@@ -1,0 +1,5 @@
+services:
+  usandthem_shows.page_subscriber:
+    class: Drupal\usandthem_shows\EventSubscriber\ShowPageSubscriber
+    tags:
+      - { name: event_subscriber }

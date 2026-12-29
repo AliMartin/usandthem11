@@ -1,0 +1,22 @@
+<div{{ attributes.addClass('content-panel', 'shows-listing') }}>
+  {{ title_prefix }}
+  {% if view.current_display == 'page_1' %}
+    <h1>{{ 'Pink Floyd tribute shows'|t }}</h1>
+  {% else %}
+    <h2>{{ 'Upcoming shows'|t }}</h2>
+  {% endif %}
+  {{ title_suffix }}
+  {{ header }}
+  {{ exposed }}
+  {{ attachment_before }}
+  {% if rows %}{{ rows }}{% else %}{{ empty }}{% endif %}
+  {{ pager }}
+  {{ attachment_after }}
+  {{ more }}
+  {{ footer }}
+  {% if view.current_display == 'block_1' %}
+    <div class="text-center mt-4">
+      <a class="btn btn-primary" href="{{ path('view.shows.page_1') }}">{{ 'View all shows'|t }}</a>
+    </div>
+  {% endif %}
+</div>

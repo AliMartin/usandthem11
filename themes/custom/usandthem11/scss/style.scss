@@ -1,0 +1,32 @@
+// Sub theme styling.
+@import 'variables_drupal';
+
+// Bootstrap overridden variables.
+// @see https://getbootstrap.com/docs/5.2/customize/sass/#variable-defaults.
+@import 'variables_bootstrap';
+
+// Include bootstrap.
+@import '../../../../themes/contrib/bootstrap5/scss/style';
+
+:root {
+  --panel-width: #{$content-panel-width};
+  --panel-tint: #{$content-panel-tint};
+  --panel-tint-dark: #{$content-panel-tint-dark};
+  --panel-blur: #{$content-panel-blur};
+}
+
+// Homepage styles.
+@import 'node';
+@import 'links';
+@import 'header';
+@import 'footer';
+@import 'front';
+@import 'background';
+@import 'language-switcher';
+@import 'social-feed';
+@import 'cookies';
+@import 'shows';
+@import 'gallery';
+@import 'promo-video';
+
+@import 'contact';

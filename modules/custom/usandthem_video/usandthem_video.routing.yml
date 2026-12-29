@@ -1,0 +1,15 @@
+usandthem_video.promo:
+  path: '/video'
+  defaults:
+    _controller: '\Drupal\usandthem_video\Controller\PromoVideoController::build'
+    _title_callback: '\Drupal\usandthem_video\Controller\PromoVideoController::title'
+  requirements:
+    _permission: 'access content'
+
+usandthem_video.settings:
+  path: '/admin/config/media/promo-video'
+  defaults:
+    _form: '\Drupal\usandthem_video\Form\PromoVideoSettingsForm'
+    _title: 'Promo video'
+  requirements:
+    _permission: 'administer media'

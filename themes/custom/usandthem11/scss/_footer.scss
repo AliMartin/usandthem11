@@ -1,0 +1,124 @@
+footer[role="contentinfo"] {
+  // Override Bootstrap's background utility on the footer.
+  background: rgba($dark, .94) !important;
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background: var(--panel-tint) !important;
+    -webkit-backdrop-filter: blur(var(--panel-blur));
+    backdrop-filter: blur(var(--panel-blur));
+  }
+
+  padding: 45px 15px 120px 15px;
+  border-top: 1px solid rgba($light, .12);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#footer-upper {
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background: var(--panel-tint-dark) !important;
+    -webkit-backdrop-filter: blur(var(--panel-blur));
+    backdrop-filter: blur(var(--panel-blur));
+  }
+
+  padding: 45px 15px 45px 15px;
+  border-top: 1px solid rgba($light, .12);
+}
+
+footer[role="contentinfo"],
+#footer-upper {
+  .wrapper {
+    max-width: 850px;
+    margin: 0 auto;
+    margin-inline: auto;
+    text-align: center;
+  }
+}
+
+#social-media-links {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+
+  .social-media-link {
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid $white;
+      font-size: 18px;
+      color: $white;
+      text-decoration: none;
+      transition: all 0.1s ease-in-out;
+
+      &:hover {
+        color: $primary;
+        border-color: $primary;
+      }
+    }
+  }
+}
+
+#footer-text {
+  margin-bottom: 15px;
+}
+
+#copyright {
+  margin-bottom: 30px;
+}
+
+#website-credit {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+
+  .text {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: $white;
+    text-transform: uppercase;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+
+      img {
+        width: 100px;
+        height: auto;
+      }
+
+      span {
+        display: none;
+      }
+    }
+  }
+}
+
+#footer-menu {
+  margin-bottom: 30px;
+  ul.nav {
+    justify-content: center;
+    flex-direction: row;
+    gap: 30px;
+    span,
+    a {
+      margin: 0;
+      padding: 0;
+    }
+  }
+}

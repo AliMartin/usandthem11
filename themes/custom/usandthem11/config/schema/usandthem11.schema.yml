@@ -1,0 +1,7 @@
+usandthem11.settings:
+  type: bootstrap5.settings
+  label: 'Us and Them theme settings'
+  mapping:
+    gallery_background_media:
+      type: integer
+      label: 'Gallery background Image media ID'

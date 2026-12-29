@@ -1,0 +1,15 @@
+<?php
+
+/**
+ * @file
+ * Compatibility adjustments for the site's background formatter.
+ */
+
+/**
+ * Implements hook_field_formatter_info_alter().
+ */
+function usandthem_background_field_formatter_info_alter(array &$info): void {
+  // bg_image_formatter 1.18 predates ImageDerivativeUtilities in Drupal 11.4.
+  // Retain its plugin ID/settings while supplying core's required dependency.
+  $info['responsive_bg_image_formatter']['class'] = \Drupal\usandthem_background\Plugin\Field\FieldFormatter\CompatibleResponsiveBackgroundFormatter::class;
+}

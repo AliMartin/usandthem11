@@ -1,0 +1,22 @@
+diff --git a/js/yoast_seo.js b/js/yoast_seo.js
+index 78390d2..603fd53 100644
+--- a/js/yoast_seo.js
++++ b/js/yoast_seo.js
+@@ -357,7 +357,7 @@
+ 
+     if (this.config.enable_editing.title) {
+       snippetTitle.classList.add("editable");
+-      snippetTitle.attr('contenteditable', 'true');
++      snippetTitle.setAttribute('contenteditable', 'true');
+     }
+ 
+     // Highlight keyword by splitting the sentence on the keyword and then
+@@ -406,7 +406,7 @@
+ 
+     if (this.config.enable_editing.description) {
+       snippetMeta.classList.add("editable");
+-      snippetMeta.attr('contenteditable', 'true');
++      snippetMeta.setAttribute('contenteditable', 'true');
+     }
+ 
+     const metaContainer = document.createElement('div');

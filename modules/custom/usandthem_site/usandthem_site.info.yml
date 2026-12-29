@@ -1,0 +1,11 @@
+name: Us and Them site
+type: module
+description: Themed error pages and public route restrictions for site background content.
+package: Custom
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:media_library
+  - webform:webform
+  - honeypot:honeypot
+  - drupal:menu_link_content

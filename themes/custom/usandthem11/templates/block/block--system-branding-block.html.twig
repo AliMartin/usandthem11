@@ -1,0 +1,24 @@
+{% extends "block.html.twig" %}
+{# Keep the configured site name available to assistive technology. #}
+{% block content %}
+<div class="navbar-brand d-flex align-items-center">
+  {% if site_logo %}
+    <a href="{{ path('<front>') }}" title="{{ 'Home'|t }}" rel="home" class="site-logo d-block">
+      <img src="{{ site_logo }}" alt="{{ 'Home'|t }}" fetchpriority="high" />
+    </a>
+  {% endif %}
+
+  <div>
+    {% if site_name %}
+      <a href="{{ path('<front>') }}" title="{{ 'Home'|t }}" rel="home" class="site-title">
+        <span aria-hidden="true">US &Delta;ND THEM</span>
+        <span class="visually-hidden">{{ site_name }}</span>
+      </a>
+    {% endif %}
+
+    {% if site_slogan %}
+      <div class="site-slogan">{{ site_slogan }}</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

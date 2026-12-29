@@ -1,0 +1,45 @@
+// Match the video control while retaining GTranslate's text, flags and layout.
+// The wrapper ID gives these rules precedence over dynamically injected styles.
+#gt_float_wrapper {
+  // GTranslate injects a 20px inline offset; match the video button's 1rem.
+  bottom: 1rem !important;
+}
+
+#gt_float_wrapper .gt_float_switcher {
+  display: block;
+  background: var(--panel-tint);
+  color: $body-color;
+  border: 1px solid rgba($light, .12);
+  border-radius: 1.5rem;
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(var(--panel-blur));
+  backdrop-filter: blur(var(--panel-blur));
+
+  .gt-selected,
+  .gt_options {
+    background: transparent;
+  }
+
+  .gt-selected .gt-current-lang,
+  .gt_options a {
+    color: $body-color;
+  }
+
+  .gt-selected .gt-current-lang {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    height: calc(3rem - 2px);
+    padding: 0 .85rem;
+
+    img { margin: 0; }
+    span.gt-lang-code { top: 0; }
+  }
+
+  .gt_options a:hover,
+  .gt_options a:focus-visible {
+    color: $body-color;
+    background: rgba($light, .12);
+  }
+}

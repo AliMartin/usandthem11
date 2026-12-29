@@ -1,0 +1,81 @@
+header[role="banner"] {
+  position: relative;
+
+  // Blur a decorative layer, so fixed controls retain the viewport as their
+  // containing block. Do not add a stacking context to the header itself.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: var(--panel-tint);
+
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      -webkit-backdrop-filter: blur(var(--panel-blur));
+      backdrop-filter: blur(var(--panel-blur));
+    }
+  }
+
+  > nav {
+    position: relative;
+    z-index: 1;
+  }
+
+  border-bottom: 1px solid rgba($light, .12);
+
+  #block-usandthem11-main-navigation .nav-link {
+    font-weight: 200;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 14px;
+  }
+
+  @media (max-width: 991.98px) {
+    #block-usandthem11-main-navigation {
+      text-align: right;
+    }
+  }
+
+  .navbar-toggler {
+    width: 3rem;
+    height: 3rem;
+    padding: .65rem;
+    border: 1px solid rgba($light, .12);
+    border-radius: 50%;
+    color: $body-color;
+    background: var(--panel-tint);
+    -webkit-backdrop-filter: blur(var(--panel-blur));
+    backdrop-filter: blur(var(--panel-blur));
+
+    .navbar-toggler-icon {
+      // Remove inline baseline alignment so the icon fills the padded centre.
+      display: block;
+      width: 100%;
+      height: 100%;
+      background-position: center;
+    }
+
+    &:hover { background: $surface; }
+    &:focus { box-shadow: none; }
+    &:focus-visible {
+      outline: 3px solid $link-color;
+      outline-offset: 3px;
+    }
+  }
+}
+
+#block-usandthem11-branding {
+  a.site-title {
+    font-weight: 200;
+    line-height: 1;
+  }
+  .site-slogan {
+    display: block;
+    font-weight: 200;
+    font-size: 10px;
+    letter-spacing: 2.25px;
+    line-height: 1;
+    margin-top: -2px;
+  }
+}

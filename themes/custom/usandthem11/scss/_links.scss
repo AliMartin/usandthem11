@@ -1,0 +1,4 @@
+// Bootstrap supplies default and hover decoration; match it while pressed.
+a:active {
+  text-decoration: $link-hover-decoration;
+}

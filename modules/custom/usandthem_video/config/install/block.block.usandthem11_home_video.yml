@@ -1,0 +1,24 @@
+langcode: en-gb
+status: true
+dependencies:
+  module:
+    - system
+    - usandthem_video
+  theme:
+    - usandthem11
+id: usandthem11_home_video
+theme: usandthem11
+region: header
+weight: -20
+provider: null
+plugin: usandthem_home_video
+settings:
+  id: usandthem_home_video
+  label: Homepage background video
+  label_display: '0'
+  provider: usandthem_video
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

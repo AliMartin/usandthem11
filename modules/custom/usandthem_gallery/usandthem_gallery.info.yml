@@ -1,0 +1,15 @@
+name: Us and Them Gallery
+type: module
+description: Gallery content with Image media, thumbnail carousel and full-screen viewing.
+package: Custom
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:media_library
+  - drupal:text
+  - drupal:path
+  - drupal:menu_link_content
+  - splide:splide
+  - splide:splide_ui
+  - blazy:blazy_ui
+  - splidebox:splidebox

@@ -1,0 +1,20 @@
+<?php
+
+/**
+ * @file
+ * Theme registration for site error pages.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function usandthem_site_theme(): array {
+  return [
+    'usandthem_contact' => [
+      'variables' => ['form' => NULL],
+    ],
+    'usandthem_error_page' => [
+      'variables' => ['code' => NULL, 'heading' => NULL, 'message' => NULL, 'logged_in' => FALSE],
+    ],
+  ];
+}

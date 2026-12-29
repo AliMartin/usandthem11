@@ -1,0 +1,31 @@
+global-styling:
+  dependencies:
+    - usandthem11/google-fonts
+  css:
+    theme:
+      css/style.css: {}
+
+front-video:
+  js:
+    js/front-video.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+google-fonts:
+  remote: https://fonts.google.com/
+  license:
+    name: SIL Open Font License 1.1
+    url: https://openfontlicense.org/
+    gpl-compatible: true
+  css:
+    theme:
+      'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap': { type: external, minified: true }
+
+gallery:
+  js:
+    js/gallery.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - splidebox/load

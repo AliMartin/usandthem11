@@ -1,0 +1,11 @@
+name: Us and Them shows
+type: module
+description: Show content, ticket links, complete listing and upcoming homepage block.
+package: Custom
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:datetime
+  - drupal:link
+  - drupal:views
+  - pathauto:pathauto

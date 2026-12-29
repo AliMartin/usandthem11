@@ -1,0 +1,22 @@
+usandthem_video.promo:
+  type: config_object
+  label: 'Promo video settings'
+  mapping:
+    title:
+      type: label
+      label: 'Page title'
+    subtitle:
+      type: text_format
+      label: 'Subtitle'
+    promo_media:
+      type: integer
+      nullable: true
+      label: 'Video Media ID'
+    poster_media:
+      type: integer
+      nullable: true
+      label: 'Poster Image Media ID'
+    background_media:
+      type: integer
+      nullable: true
+      label: 'Background Image Media ID'

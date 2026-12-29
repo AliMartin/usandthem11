@@ -1,0 +1,69 @@
+// Us and Them palette.
+$primary: #e5007d;
+$secondary: #9b8ac4;
+$dark: #111116;
+$light: #e9e7ee;
+$surface: #1c1c25;
+$text-muted: #b9b5c4;
+$border-color: #393541;
+$overlay-background: rgba($dark, .8);
+
+// Shared panels for content, headers and footers over video or photography.
+$content-panel-width: 64rem !default;
+$content-panel-tint: rgba($dark, .6) !default;
+$content-panel-tint-dark: rgba($dark, .8) !default;
+$content-panel-blur: 6px !default;
+
+// Plus Jakarta Sans provides normal and italic weights from 200 to 800.
+$font-family-sans-serif: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$font-family-base: $font-family-sans-serif;
+$headings-font-family: $font-family-sans-serif;
+$headings-font-weight: 200;
+$headings-line-height: 1.15;
+$headings-color: $light;
+$font-size-base: 1.125rem;
+$h3-font-size: $font-size-base * 1.25;
+$image-border-radius: 6px !default;
+$line-height-base: 1.6;
+
+// Default palette and Bootstrap's explicit dark-mode equivalents.
+$body-bg: $dark;
+$body-color: $light;
+$body-secondary-bg: $surface;
+$body-secondary-color: $text-muted;
+$body-tertiary-bg: #24232e;
+$body-emphasis-color: $light;
+$body-bg-dark: $body-bg;
+$body-color-dark: $body-color;
+$body-secondary-bg-dark: $body-secondary-bg;
+$body-secondary-color-dark: $body-secondary-color;
+$body-tertiary-bg-dark: $body-tertiary-bg;
+$body-emphasis-color-dark: $body-emphasis-color;
+$border-color-dark: $border-color;
+$headings-color-dark: $headings-color;
+
+// Pale pink keeps small links readable against charcoal.
+$link-color: #ff80bd;
+$link-decoration: none;
+$link-hover-decoration: underline;
+$link-hover-color: #ffb3d6;
+$link-color-dark: $link-color;
+$link-hover-color-dark: $link-hover-color;
+$component-active-bg: $primary;
+$component-active-color: $light;
+$focus-ring-color: rgba($link-color, .5);
+
+// Shared surfaces and controls.
+$card-bg: $surface;
+$dropdown-bg: $surface;
+$dropdown-link-color: $light;
+$dropdown-link-hover-color: $light;
+$dropdown-link-hover-bg: #302b3b;
+$input-bg: $surface;
+$input-color: $light;
+$input-border-color: $border-color;
+$input-placeholder-color: $text-muted;
+$input-focus-border-color: $link-color;
+
+$legend-font-size: 1rem;
+$table-cell-padding-x: .75rem;

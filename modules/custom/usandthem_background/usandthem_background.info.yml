@@ -1,0 +1,11 @@
+name: Us and Them backgrounds
+type: module
+description: Provides the background image content type, responsive image styles and random background view.
+package: Custom
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:image
+  - drupal:views
+  - drupal:responsive_image
+  - bg_image_formatter:responsive_bg_image_formatter

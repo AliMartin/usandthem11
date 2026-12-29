@@ -1,0 +1,112 @@
+<?php
+
+use Drupal\Core\Entity\Entity\EntityFormDisplay;
+use Drupal\Core\Entity\Entity\EntityViewDisplay;
+use Drupal\field\Entity\FieldConfig;
+use Drupal\field\Entity\FieldStorageConfig;
+use Drupal\image\Entity\ImageStyle;
+use Drupal\node\Entity\Node;
+use Drupal\node\Entity\NodeType;
+use Drupal\splide\Entity\Splide;
+
+/**
+ * Implements hook_install().
+ */
+function usandthem_gallery_install(): void {
+  NodeType::create([
+    'type' => 'gallery', 'name' => 'Gallery',
+    'description' => 'An image gallery with thumbnail navigation and full-screen viewing.',
+    'new_revision' => TRUE, 'display_submitted' => FALSE,
+  ])->save();
+  if (!FieldStorageConfig::loadByName('node', 'body')) {
+    FieldStorageConfig::create(['entity_type' => 'node', 'field_name' => 'body', 'type' => 'text_with_summary'])->save();
+  }
+  FieldConfig::create([
+    'entity_type' => 'node', 'bundle' => 'gallery', 'field_name' => 'body',
+    'label' => 'Body', 'required' => FALSE,
+  ])->save();
+  FieldStorageConfig::create([
+    'entity_type' => 'node', 'field_name' => 'field_gallery_images',
+    'type' => 'entity_reference', 'cardinality' => -1,
+    'settings' => ['target_type' => 'media'],
+  ])->save();
+  FieldConfig::create([
+    'entity_type' => 'node', 'bundle' => 'gallery', 'field_name' => 'field_gallery_images',
+    'label' => 'Gallery images', 'required' => FALSE,
+    'description' => 'Select or upload Image media. Drag to reorder the photographs. Add descriptive alternative text to each image.',
+    'settings' => ['handler' => 'default:media', 'handler_settings' => ['target_bundles' => ['image' => 'image']]],
+  ])->save();
+
+  foreach ([
+    'gallery_large' => ['Gallery: large (uncropped)', 'image_scale', ['width' => 1800, 'height' => 1200, 'upscale' => FALSE]],
+    'gallery_fullscreen' => ['Gallery: full screen (uncropped)', 'image_scale', ['width' => 2560, 'height' => 1920, 'upscale' => FALSE]],
+    'gallery_thumbnail' => ['Gallery: thumbnail', 'image_scale_and_crop', ['width' => 180, 'height' => 120, 'anchor' => 'center-center']],
+  ] as $id => [$label, $effect, $data]) {
+    $style = ImageStyle::create(['name' => $id, 'label' => $label]);
+    $style->addImageEffect(['id' => $effect, 'weight' => 0, 'data' => $data]);
+    $style->save();
+  }
+  Splide::create([
+    'id' => 'gallery_main', 'name' => 'gallery_main', 'label' => 'Gallery: main image',
+    'status' => TRUE, 'group' => 'main', 'skin' => 'default', 'optimized' => TRUE,
+    'options' => ['settings' => [
+      'type' => 'slide', 'rewind' => TRUE, 'rewindByDrag' => TRUE,
+      'perPage' => 1, 'perMove' => 1, 'arrows' => 'true', 'pagination' => 'false',
+      'autoplay' => FALSE, 'keyboard' => 'focused', 'drag' => 'true', 'speed' => 350,
+    ]],
+  ])->save();
+  Splide::create([
+    'id' => 'gallery_thumbnails', 'name' => 'gallery_thumbnails', 'label' => 'Gallery: thumbnails',
+    'status' => TRUE, 'group' => 'nav', 'skin' => 'asnavfor', 'optimized' => TRUE,
+    'breakpoint' => 2,
+    'options' => [
+      'settings' => [
+        'type' => 'slide', 'rewind' => TRUE, 'perPage' => 8, 'perMove' => 1,
+        'gap' => '12px', 'arrows' => 'false', 'pagination' => 'false',
+        'isNavigation' => TRUE, 'slideFocus' => TRUE, 'focus' => 'center',
+        'keyboard' => 'focused', 'drag' => 'true', 'autoplay' => FALSE,
+      ],
+      'breakpoints' => [
+        ['breakpoint' => 991, 'unsplide' => FALSE, 'settings' => ['perPage' => 5, 'gap' => '8px', 'arrows' => 'false', 'pagination' => 'false']],
+        ['breakpoint' => 575, 'unsplide' => FALSE, 'settings' => ['perPage' => 3, 'gap' => '8px', 'arrows' => 'false', 'pagination' => 'false']],
+      ],
+    ],
+  ])->save();
+
+  EntityFormDisplay::create([
+    'targetEntityType' => 'node', 'bundle' => 'gallery', 'mode' => 'default', 'status' => TRUE,
+  ])->setComponent('title', ['type' => 'string_textfield', 'weight' => 0])
+    ->setComponent('body', ['type' => 'text_textarea_with_summary', 'weight' => 1, 'settings' => ['rows' => 4]])
+    ->setComponent('field_gallery_images', ['type' => 'media_library_widget', 'weight' => 2, 'settings' => ['media_types' => ['image']]])
+    ->setComponent('path', ['type' => 'path', 'weight' => 10])
+    ->setComponent('status', ['type' => 'boolean_checkbox', 'weight' => 11])->save();
+  EntityViewDisplay::create([
+    'targetEntityType' => 'node', 'bundle' => 'gallery', 'mode' => 'default', 'status' => TRUE,
+  ])->setComponent('body', ['type' => 'text_default', 'label' => 'hidden', 'weight' => 0])
+    ->setComponent('field_gallery_images', [
+      'type' => 'splide_media', 'label' => 'hidden', 'weight' => 1,
+      'settings' => [
+        'optionset' => 'gallery_main', 'optionset_nav' => 'gallery_thumbnails',
+        'image' => 'field_media_image', 'view_mode' => 'default', 'vanilla' => FALSE,
+        'image_style' => 'gallery_large', 'thumbnail_style' => 'gallery_thumbnail',
+        'media_switch' => 'splidebox', 'box_style' => 'gallery_fullscreen',
+        'ratio' => '', 'loading' => 'lazy', 'preload' => TRUE,
+        'skin' => 'default', 'skin_nav' => '', 'navpos' => '',
+      ],
+    ])->save();
+
+  // Create the requested landing page without overwriting an existing alias.
+  if (\Drupal::service('path_alias.manager')->getPathByAlias('/gallery') === '/gallery') {
+    $node = Node::create([
+      'type' => 'gallery', 'title' => 'Gallery', 'status' => 1, 'uid' => 1,
+      'promote' => 0, 'path' => ['alias' => '/gallery', 'pathauto' => 0],
+    ]);
+    $node->save();
+    \Drupal::state()->set('usandthem_gallery.landing_node', $node->id());
+    \Drupal\menu_link_content\Entity\MenuLinkContent::create([
+      'title' => 'Gallery', 'link' => ['uri' => 'internal:/gallery'],
+      'menu_name' => 'main', 'weight' => 3,
+    ])->save();
+  }
+}
+

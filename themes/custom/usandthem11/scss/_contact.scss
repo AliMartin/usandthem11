@@ -1,0 +1,95 @@
+body.contact-page {
+  --panel-width: 48rem;
+
+  main[role="main"] {
+    margin-top: clamp(2rem, 5vw, 4rem);
+    margin-bottom: 4rem;
+  }
+}
+
+.contact-panel {
+  h1, .contact-intro {
+    text-align: center;
+  }
+
+  .contact-intro {
+    margin-bottom: 2rem;
+  }
+
+  .form-control {
+    min-height: 3.5rem;
+    padding: .85rem 1rem;
+    color: $light;
+    background: rgba($dark, .4);
+    border: 1px solid rgba($light, .25);
+    border-radius: $image-border-radius;
+
+    &::placeholder {
+      color: rgba($light, .7);
+      opacity: 1;
+    }
+
+    &:focus {
+      border-color: $primary;
+      box-shadow: 0 0 0 .2rem rgba($primary, .25);
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: 1.5rem;
+
+    .btn {
+      margin: 0;
+    }
+
+    .webform-button--previous {
+      margin-right: auto;
+    }
+
+    .webform-button--next {
+      @include button-variant($primary, $primary);
+    }
+  }
+
+  .contact-privacy {
+    font-size: .875rem;
+    color: rgba($light, .8);
+  }
+
+  .webform-progress-tracker {
+    margin: 0 0 2rem;
+
+    .progress-marker::before,
+    .progress-marker::after {
+      background-color: rgba($light, .25);
+      color: $light;
+    }
+
+    .is-active .progress-marker::before,
+    .is-complete .progress-marker::before,
+    .is-complete .progress-marker::after {
+      background-color: $primary;
+    }
+
+    .progress-title {
+      color: rgba($light, .7);
+      font-size: .875rem;
+      font-weight: 400;
+    }
+
+    .is-active .progress-title {
+      color: $light;
+    }
+  }
+
+  @include media-breakpoint-down(sm) {
+    .webform-progress-tracker .progress-text {
+      padding-right: .25rem;
+      padding-left: .25rem;
+    }
+  }
+}

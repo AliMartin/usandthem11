@@ -1,0 +1,5 @@
+services:
+  usandthem_site.page_subscriber:
+    class: Drupal\usandthem_site\EventSubscriber\SitePageSubscriber
+    tags:
+      - { name: event_subscriber }

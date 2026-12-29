@@ -1,0 +1,22 @@
+plyr:
+  remote: https://github.com/sampotts/plyr
+  version: 3.8.5
+  license:
+    name: MIT
+    url: https://github.com/sampotts/plyr/blob/v3.8.5/LICENSE
+    gpl-compatible: true
+  js:
+    /libraries/plyr/dist/plyr.min.js: { minified: true }
+  css:
+    base:
+      /libraries/plyr/dist/plyr.css: {}
+
+promo:
+  js:
+    js/promo-video.js: {}
+  dependencies:
+    - usandthem_video/plyr
+    - core/drupal
+    - core/drupalSettings
+    - core/once
+    - klaro/klaro

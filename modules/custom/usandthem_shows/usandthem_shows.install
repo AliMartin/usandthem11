@@ -1,0 +1,20 @@
+<?php
+
+/**
+ * Refine show listing labels, dates and venue output.
+ */
+function usandthem_shows_update_11001(): string {
+  $config = \Drupal::configFactory()->getEditable('views.view.shows');
+  $fields = $config->get('display.default.display_options.fields');
+  unset($fields['view_node']);
+  $fields['field_show_date']['type'] = 'datetime_custom';
+  unset($fields['field_show_date']['settings']['format_type']);
+  $fields['field_show_date']['settings']['date_format'] = 'l j F Y';
+  $fields['field_show_venue']['alter']['make_link'] = FALSE;
+  unset($fields['field_show_venue']['alter']['path']);
+  $fields['field_show_tickets']['label'] = 'Tickets';
+  $fields['field_show_tickets']['alter']['text'] = 'Buy now';
+  $fields['field_show_tickets']['alter']['alt'] = 'Buy now (opens in a new window)';
+  $config->set('display.default.display_options.fields', $fields)->save();
+  return 'Updated show listing dates, labels and unlinked venues.';
+}

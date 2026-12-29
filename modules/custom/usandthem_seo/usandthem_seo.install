@@ -1,0 +1,65 @@
+<?php
+
+use Drupal\Core\Entity\Entity\EntityFormDisplay;
+use Drupal\field\Entity\FieldConfig;
+use Drupal\field\Entity\FieldStorageConfig;
+use Drupal\metatag\Entity\MetatagDefaults;
+use Drupal\user\Entity\Role;
+
+/**
+ * Implements hook_install().
+ */
+function usandthem_seo_install(): void {
+  foreach (['field_yoast_seo' => ['yoast_seo', 'Real-time SEO'], 'field_metatag' => ['metatag', 'Meta tags']] as $name => [$type, $label]) {
+    if (!FieldStorageConfig::loadByName('node', $name)) {
+      FieldStorageConfig::create([
+        'entity_type' => 'node', 'field_name' => $name,
+        'type' => $type, 'cardinality' => 1,
+      ])->save();
+    }
+    if (!FieldConfig::loadByName('node', 'article', $name)) {
+      FieldConfig::create([
+        'entity_type' => 'node', 'bundle' => 'article',
+        'field_name' => $name, 'label' => $label, 'required' => FALSE,
+      ])->save();
+    }
+  }
+
+  $form = EntityFormDisplay::load('node.article.default');
+  $form->setComponent('field_yoast_seo', [
+    'type' => 'yoast_seo_widget', 'weight' => 15,
+    'settings' => [
+      'edit_title' => TRUE, 'edit_description' => TRUE,
+      'render_theme' => 'usandthem11', 'render_view_mode' => 'full',
+    ],
+  ]);
+  $form->setComponent('field_metatag', ['type' => 'metatag_firehose', 'weight' => 16]);
+  if (!$form->getComponent('path')) {
+    $form->setComponent('path', ['type' => 'path', 'weight' => 17]);
+  }
+  $form->save();
+
+  // Keep SEO editing fields out of every public Article display.
+  $displays = \Drupal::entityTypeManager()->getStorage('entity_view_display')
+    ->loadByProperties(['targetEntityType' => 'node', 'bundle' => 'article']);
+  foreach ($displays as $display) {
+    $display->removeComponent('field_yoast_seo')->removeComponent('field_metatag')->save();
+  }
+
+  if (!MetatagDefaults::load('node__article')) {
+    MetatagDefaults::create([
+      'id' => 'node__article', 'label' => 'Content: Article',
+      'tags' => [
+        'title' => '[node:title] | [site:name]',
+        'description' => '[node:summary]',
+        'canonical_url' => '[node:url]',
+      ],
+    ])->save();
+  }
+  \Drupal::configFactory()->getEditable('yoast_seo.settings')
+    ->set('auto_refresh_seo_result', TRUE)->save();
+
+  if ($role = Role::load('content_editor')) {
+    $role->grantPermission('use yoast seo')->save();
+  }
+}

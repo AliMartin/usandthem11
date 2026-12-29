@@ -1,0 +1,10 @@
+name: Us and Them Article SEO
+type: module
+description: Configures Real-time SEO and metadata editing for Articles only.
+package: Custom
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:path
+  - yoast_seo:yoast_seo
+  - metatag:metatag

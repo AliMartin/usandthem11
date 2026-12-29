@@ -1,0 +1,71 @@
+<?php
+
+/**
+ * Replace Article's image field with an Image Media reference, retaining data.
+ */
+function usandthem_site_update_11001(): string {
+  \Drupal::service('module_installer')->install(['media_library']);
+  return \Drupal\usandthem_site\ArticleImageMediaMigration::run();
+}
+
+/**
+ * Implements hook_install().
+ */
+function usandthem_site_install(): void {
+  \Drupal\usandthem_site\BookingEnquiry::configure();
+  \Drupal::configFactory()->getEditable('system.site')
+    ->set('page.404', '/page-not-found')
+    ->set('page.403', '/access-denied')
+    ->save();
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function usandthem_site_uninstall(): void {
+  $config = \Drupal::configFactory()->getEditable('system.site');
+  foreach (['404' => '/page-not-found', '403' => '/access-denied'] as $code => $path) {
+    if ($config->get('page.' . $code) === $path) {
+      $config->set('page.' . $code, '');
+    }
+  }
+  $config->save();
+}
+
+/**
+ * Give inline Media images appropriately sized responsive derivatives.
+ */
+function usandthem_site_update_11002(): string {
+  \Drupal::service('module_installer')->install(['responsive_image']);
+  return \Drupal\usandthem_site\ArticleInlineImages::configure();
+}
+
+/**
+ * Add a Honeypot-protected booking enquiry form.
+ */
+function usandthem_site_update_11003(): string {
+  \Drupal::service('module_installer')->install(['webform', 'honeypot']);
+  return \Drupal\usandthem_site\BookingEnquiry::configure();
+}
+
+/**
+ * Hide booking progress and use an outlined Previous button.
+ */
+function usandthem_site_update_11004(): string {
+  $webform = \Drupal\webform\Entity\Webform::load('booking_enquiry');
+  if (!$webform) {
+    return 'Booking enquiry form is not installed; no changes made.';
+  }
+  $elements = $webform->getElementsDecoded();
+  $classes = $elements['actions']['#wizard_prev__attributes']['class'] ?? [];
+  $classes = array_diff($classes, ['btn-secondary', 'btn-primary']);
+  $elements['actions']['#wizard_prev__attributes']['class'] = array_values(array_unique([
+    ...$classes, 'btn', 'btn-outline-light',
+  ]));
+  $webform->setElements($elements);
+  foreach (['wizard_progress_bar', 'wizard_progress_pages', 'wizard_progress_percentage'] as $setting) {
+    $webform->setSetting($setting, FALSE);
+  }
+  $webform->save();
+  return 'Hidden booking progress and applied btn-outline-light to Previous.';
+}

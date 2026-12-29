@@ -1,0 +1,5 @@
+usandthem_video.settings:
+  title: 'Promo video'
+  description: 'Select the video, poster and background for /video.'
+  route_name: usandthem_video.settings
+  parent: system.admin_config_media

@@ -1,0 +1,12 @@
+<?php
+
+/**
+ * Implements hook_theme().
+ */
+function usandthem_video_theme(): array {
+  return [
+    'usandthem_promo_video' => [
+      'variables' => ['title' => NULL, 'subtitle' => NULL, 'source' => NULL, 'mime' => NULL, 'provider' => NULL, 'youtube_id' => NULL, 'poster' => NULL],
+    ],
+  ];
+}

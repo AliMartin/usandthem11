@@ -1,0 +1,34 @@
+// Use a real viewport layer rather than background-attachment: fixed, which
+// behaves inconsistently on iOS. This layer never intercepts taps or scrolling.
+body.has-site-background {
+  isolation: isolate;
+  min-height: 100svh;
+  background-color: $body-bg !important;
+
+  > .dialog-off-canvas-main-canvas {
+    background: transparent;
+    min-height: 100svh;
+  }
+
+  header[role="banner"] > nav,
+  main[role="main"] {
+    background: transparent !important;
+  }
+}
+
+.site-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+  background-color: $body-bg;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+
+  // The view exists only to attach the formatter's CSS, never as visible text.
+  > * { display: none; }
+}

@@ -1,0 +1,17 @@
+langcode: en-gb
+status: true
+dependencies:
+  enforced:
+    module:
+      - usandthem_background
+name: background_mobile
+label: 'Background Mobile'
+effects:
+  ff10b6b8-750c-4cc9-a427-b2e65625f208:
+    uuid: ff10b6b8-750c-4cc9-a427-b2e65625f208
+    id: image_scale_and_crop
+    weight: 0
+    data:
+      width: 900
+      height: 1400
+      anchor: center-center

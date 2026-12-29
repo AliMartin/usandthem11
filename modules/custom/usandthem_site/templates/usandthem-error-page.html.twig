@@ -1,0 +1,9 @@
+<section class="content-panel site-error" aria-labelledby="site-error-heading">
+  <p class="text-secondary">{{ code }}</p>
+  <h1 id="site-error-heading">{{ heading }}</h1>
+  <p>{{ message }}</p>
+  <a class="btn btn-outline-light" href="{{ path('<front>') }}">{{ 'Back to the homepage'|t }}</a>
+  {% if code == '403' and not logged_in %}
+    <a class="btn btn-outline-light" href="{{ path('user.login') }}">{{ 'Sign in'|t }}</a>
+  {% endif %}
+</section>

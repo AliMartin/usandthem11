@@ -1,0 +1,18 @@
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_show_city
+    - node.type.show
+id: node.show.field_show_city
+field_name: field_show_city
+entity_type: node
+bundle: show
+label: Town/City
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

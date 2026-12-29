@@ -1,0 +1,49 @@
+.shows-listing {
+  h1, h2 { margin-bottom: 1.5rem; text-align: center; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    color: inherit;
+  }
+
+  th, td {
+    padding: 1.25rem 1rem 1.25rem 0;
+    text-align: left;
+    vertical-align: middle;
+    background: transparent;
+    box-shadow: none;
+    border-bottom: 1px solid rgba($light, .12);
+  }
+
+  th:last-child, td:last-child {
+    padding-right: 0;
+    text-align: right;
+  }
+
+  tbody > tr:last-child > td { border-bottom: 0; }
+
+  th.views-field-field-show-tickets { text-align: center; }
+
+  .views-field-field-show-date { white-space: nowrap; }
+  .show-ticket { white-space: nowrap; }
+
+  @media (max-width: 991.98px) {
+    // Keep semantic table markup while showing each row as an unboxed card.
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    table, tbody, tr, td { display: block; width: 100%; }
+    tr { padding-block: 1.25rem; border-bottom: 1px solid rgba($light, .12); }
+    tbody > tr:last-child { border-bottom: 0; }
+    td, td:last-child { padding: 0 0 .5rem; border: 0; text-align: center; }
+    td.views-field-field-show-date,
+    td.views-field-field-show-country { padding-bottom: 0; }
+    td:last-child { padding-bottom: 0; }
+  }
+}

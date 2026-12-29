@@ -1,0 +1,95 @@
+body.gallery-page,
+body.promo-video-page {
+  --panel-width: 80rem;
+  background: $body-bg;
+
+  main[role="main"] {
+    margin-top: clamp(2rem, 5vw, 4rem);
+    margin-bottom: 4rem;
+  }
+
+  .node--type-gallery {
+    > .node__title { text-align: center; }
+    .field--name-body { max-width: 46rem; margin: 0 auto 2rem; text-align: center; }
+    .splide-wrapper { margin-bottom: 0; }
+
+    .splide--main {
+      overflow: hidden;
+      border-radius: .4rem;
+      background: transparent;
+
+      .slide__content, .media { height: min(60vw, 52vh); }
+      .media { display: flex; align-items: center; justify-content: center; }
+      .media__element {
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: 100%;
+        border: 1px solid rgba($light, .12);
+        object-fit: contain;
+      }
+      .media__icon--litebox { display: none; }
+    }
+
+    .splide--nav {
+      margin-top: 1rem;
+      .splide__slide { border: 2px solid transparent; border-radius: .25rem; overflow: hidden; cursor: pointer; opacity: .6; }
+      .splide__slide.is-active { border-color: $link-color; opacity: 1; }
+      .splide__slide:hover { opacity: 1; }
+      .splide__list { padding: 0; }
+      img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+    }
+
+    .splide__arrow {
+      width: 2.75rem;
+      height: 2.75rem;
+      border: 1px solid rgba($light, .3);
+      border-radius: 50%;
+      background: rgba($dark, .85);
+      color: $light;
+      opacity: 1;
+      svg { fill: currentColor; }
+      &:hover { background: $primary; }
+    }
+
+    .splide__arrow:focus-visible,
+    .splide__slide:focus-visible,
+    a:focus-visible { outline: 3px solid $link-color; outline-offset: -3px; }
+
+    @media (max-width: 575.98px) {
+      padding: 1rem;
+      .splide--main .slide__content,
+      .splide--main .media { height: 65vw; }
+      .splide__arrow { width: 2.75rem; height: 2.75rem; }
+    }
+  }
+}
+
+body.gallery-page .splidebox {
+  --sbox-btn: 44px;
+  --sbox-nav: 48px;
+  .splide__arrow, .splidebox__counter { color: $light; }
+  .splide__arrow svg { fill: $light; }
+  &.is-sbox-mounted .splide .splide__arrow {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgba($light, .3);
+    border-radius: 50%;
+    background: rgba($dark, .85);
+    color: $light;
+    opacity: 1;
+    svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
+    &:hover { background: $primary; }
+    &:hover:not(:disabled) svg { fill: currentColor; }
+    &:focus { outline-color: $link-color; }
+    &:focus-visible { outline: 3px solid $link-color; outline-offset: -3px; }
+  }
+  &.is-sbox-mounted .splidebox__closer,
+  &.is-sbox-mounted .splidebox__fullscreen {
+    &, &:hover, &:focus {
+      color: $primary;
+      svg { fill: $primary; }
+    }
+  }
+  button:focus-visible { outline: 3px solid $link-color; outline-offset: -3px; }
+}

@@ -1,0 +1,106 @@
+// Klaro's notice and preferences dialog share the site's glass surfaces.
+// Klaro declares defaults on its inner .klaro wrapper, not the outer ID.
+#klaro,
+#klaro .klaro {
+  --font-family: #{$font-family-base};
+  --title-font-family: #{$headings-font-family};
+  --font-size: 14px;
+  --light1: #{$light};
+  --light2: #{$light};
+  --dark1: #{$surface};
+  --dark2: #{rgba($light, .12)};
+  --klaro-primary-color: #{$primary};
+  --klaro-link-color: #{$primary};
+  --klaro-link-color-hover: #{$primary};
+  --klaro-button-bg: #{$primary};
+  --klaro-button-text-color: #{$light};
+  --klaro-button-border: 1px solid #{$primary};
+  --klaro-button-border-radius: 2rem;
+  --klaro-button-padding: .75rem 1rem;
+  --klaro-button-bg-hover: #{shade-color($primary, 15%)};
+  --klaro-button-text-color-hover: #{$light};
+  --klaro-button-border-hover: 1px solid #{$primary};
+  --klaro-button-focus-outline: 2px solid #{$primary};
+  --klaro-button-focus-outline-offset: 3px;
+  --klaro-dialog-focus-outline: 2px solid #{$primary};
+  --klaro-dialog-focus-box-shadow: none;
+  --klaro-slider-bg: #{$border-color};
+  --klaro-slider-bg-active: #{$primary};
+  --klaro-slider-bg-required: #{$primary};
+
+  .cookie-modal p,
+  .cookie-modal h1,
+  .cookie-modal h2,
+  .cookie-modal li,
+  .cookie-modal label,
+  .cookie-modal .cm-list-title,
+  .cookie-modal .cm-list-description,
+  .cookie-modal .cm-required,
+  .cookie-modal .cm-opt-out,
+  .cookie-modal .cm-purpose,
+  .cookie-notice p,
+  .context-notice p {
+    color: $light;
+  }
+
+  .cookie-notice,
+  .context-notice,
+  .cookie-modal .cm-modal {
+    color: $light;
+    background: rgba($dark, .94) !important;
+    border: 1px solid rgba($light, .12) !important;
+    border-radius: .75rem;
+    box-shadow: 0 .5rem 2rem rgba($dark, .35);
+
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      background: $content-panel-tint-dark !important;
+      -webkit-backdrop-filter: blur(var(--panel-blur));
+      backdrop-filter: blur(var(--panel-blur));
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 3px;
+    }
+  }
+
+  .cookie-modal .cm-bg { background: rgba($dark, .45); }
+
+  .cm-modal .cm-header,
+  .cm-modal .cm-body,
+  .cm-modal .cm-footer {
+    background: transparent;
+    border-color: rgba($light, .12);
+  }
+
+  .cookie-modal .cm-modal,
+  .cookie-modal-notice {
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+  }
+
+  .cookie-modal .cm-list-description,
+  .context-notice .cm-list-description,
+  .cookie-notice .cm-list-description {
+    font-size: .85em;
+    padding: 0;
+  }
+
+  a.cn-learn-more { text-decoration: underline; }
+  .cn-buttons button { width: auto; }
+  .cm-list-label { min-height: 20px; }
+
+  button.hide {
+    background: $primary;
+    color: $light;
+    border: 1px solid $primary;
+    border-radius: 50%;
+
+    svg { stroke: currentColor; }
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 3px;
+    }
+  }
+}

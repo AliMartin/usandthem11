@@ -1,0 +1,10 @@
+langcode: en-gb
+status: true
+dependencies: {  }
+name: Show
+type: show
+description: 'Individual gigs with date, location and ticket link.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

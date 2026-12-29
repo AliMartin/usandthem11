@@ -1,0 +1,135 @@
+langcode: en
+status: open
+dependencies:
+  enforced:
+    module:
+      - usandthem_site
+  module:
+    - honeypot
+third_party_settings:
+  honeypot:
+    honeypot: true
+    time_restriction: true
+id: booking_enquiry
+title: 'Booking enquiries'
+description: 'Promoter, booking and availability enquiries.'
+categories: { }
+uid: 1
+template: false
+archive: false
+elements: |
+  step_1:
+    '#type': webform_wizard_page
+    '#title': Name
+    '#prev_button_label': Previous
+    '#next_button_label': Next
+    name:
+      '#type': textfield
+      '#title': Name
+      '#title_display': invisible
+      '#placeholder': 'What is your name?'
+      '#required': true
+      '#maxlength': 200
+      '#autocomplete': name
+  step_2:
+    '#type': webform_wizard_page
+    '#title': Email
+    '#prev_button_label': Previous
+    '#next_button_label': Next
+    email:
+      '#type': email
+      '#title': Email
+      '#title_display': invisible
+      '#placeholder': 'What is your email address?'
+      '#required': true
+      '#autocomplete': email
+  step_3:
+    '#type': webform_wizard_page
+    '#title': Telephone
+    '#prev_button_label': Previous
+    '#next_button_label': Next
+    telephone:
+      '#type': tel
+      '#title': Telephone
+      '#title_display': invisible
+      '#placeholder': "What's your telephone number? (optional)"
+      '#autocomplete': tel
+      '#maxlength': 60
+  step_4:
+    '#type': webform_wizard_page
+    '#title': Enquiry
+    '#prev_button_label': Previous
+    '#next_button_label': Next
+    details:
+      '#type': textarea
+      '#title': 'Enquiry details'
+      '#title_display': invisible
+      '#placeholder': 'Tell us a little about your enquiry. If you have a show in mind, include the venue, location and proposed dates.'
+      '#rows': 6
+    privacy:
+      '#type': webform_markup
+      '#markup': '<p class="contact-privacy">We’ll use your details to respond to your enquiry. <a href="/privacy-policy">Privacy policy</a>.</p>'
+  actions:
+    '#type': webform_actions
+    '#title': 'Submit buttons'
+    '#submit__label': 'Send message'
+    '#wizard_prev__attributes':
+      class:
+        - btn
+        - btn-outline-light
+css: ''
+javascript: ''
+settings:
+  page: false
+  form_title: ''
+  form_previous_submissions: false
+  form_disable_remote_addr: true
+  wizard_progress_bar: false
+  wizard_progress_pages: false
+  wizard_progress_percentage: false
+  wizard_confirmation: false
+  wizard_auto_forward: false
+  wizard_keyboard: false
+  preview: 0
+  confirmation_type: inline
+  confirmation_title: 'Thank you'
+  confirmation_message: '<p>Thanks for getting in touch. We’ve received your enquiry and will reply to the email address you provided.</p>'
+  confirmation_back: false
+  confirmation_exclude_token: true
+access:
+  create:
+    roles:
+      - anonymous
+      - authenticated
+    users: { }
+    permissions: { }
+handlers:
+  booking_notification:
+    id: email
+    handler_id: booking_notification
+    label: 'Booking notification'
+    status: true
+    weight: 0
+    conditions: { }
+    settings:
+      states:
+        - completed
+      to_mail: hello@usandthem.live
+      from_mail: _default
+      from_name: _default
+      reply_to: '[webform_submission:values:email:raw]'
+      subject: 'New booking enquiry from [webform_submission:values:name:raw]'
+      body: |
+        A new booking enquiry has been received.
+
+        Name: [webform_submission:values:name:raw]
+        Email: [webform_submission:values:email:raw]
+        Telephone: [webform_submission:values:telephone:raw]
+
+        Enquiry:
+        [webform_submission:values:details:raw]
+      html: false
+      attachments: false
+      twig: false
+      debug: false
+variants: { }

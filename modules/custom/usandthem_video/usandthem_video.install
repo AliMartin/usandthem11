@@ -1,0 +1,29 @@
+<?php
+
+/**
+ * Add the configurable promo page to the existing background-video module.
+ */
+function usandthem_video_update_11001(): string {
+  $path = \Drupal::service('extension.list.module')->getPath('usandthem_video');
+  foreach (['usandthem_video.promo', 'image.style.promo_video_poster'] as $name) {
+    if (\Drupal::config($name)->isNew()) {
+      $data = \Drupal\Component\Serialization\Yaml::decode(file_get_contents(DRUPAL_ROOT . '/' . $path . '/config/install/' . $name . '.yml'));
+      \Drupal::configFactory()->getEditable($name)->setData($data)->save();
+    }
+  }
+  return 'Added /video and its Media selection settings.';
+}
+
+/**
+ * Add an editable, formatted subtitle for the promo credit.
+ */
+function usandthem_video_update_11002(): string {
+  $config = \Drupal::configFactory()->getEditable('usandthem_video.promo');
+  if ($config->get('subtitle') === NULL) {
+    $config->set('subtitle', [
+      'value' => '<p>Us and Then promotional video filmed and edited by Fabian Vogl (<a href="http://www.fabianvogl.com/">fabianvogl.com</a>)</p>',
+      'format' => 'basic_html',
+    ])->save();
+  }
+  return 'Added the promo subtitle and film credit.';
+}

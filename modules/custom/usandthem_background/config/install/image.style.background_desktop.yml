@@ -1,0 +1,17 @@
+langcode: en-gb
+status: true
+dependencies:
+  enforced:
+    module:
+      - usandthem_background
+name: background_desktop
+label: 'Background Desktop'
+effects:
+  60ff037a-13f3-4a75-8585-77200e6c3ec6:
+    uuid: 60ff037a-13f3-4a75-8585-77200e6c3ec6
+    id: image_scale_and_crop
+    weight: 0
+    data:
+      width: 1920
+      height: 1080
+      anchor: center-center

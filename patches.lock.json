@@ -1,0 +1,17 @@
+{
+    "_hash": "d855175d82ee8ec77cb635519f3ba004ca7c8a54da86f2d1e56fa19edf5aad62",
+    "patches": {
+        "drupal/yoast_seo": [
+            {
+                "package": "drupal/yoast_seo",
+                "description": "Drupal #3560779: fix native DOM contenteditable initialization",
+                "url": "patches/yoast_seo-3560779-5.patch",
+                "sha256": "edcd3c6884931fba72b3830b5b66afb371672e6c889da5700ae3075f9f5f1677",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ]
+    }
+}

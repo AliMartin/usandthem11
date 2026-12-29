@@ -1,0 +1,135 @@
+// Keep the video behind the entire homepage, with content scrolling above it.
+body.has-front-video {
+  isolation: isolate;
+  min-height: 100svh;
+  background: $body-bg !important;
+  color: $body-color !important;
+
+  // Override Bootstrap background utilities on the page chrome only.
+  > .dialog-off-canvas-main-canvas {
+    background: transparent;
+    min-height: 100svh;
+  }
+
+  header[role="banner"] > nav,
+  main[role="main"] {
+    background: transparent !important;
+    color: inherit !important;
+  }
+}
+
+// The block occupies no space in the header's normal layout.
+.front-video {
+  height: 0;
+
+  &__media {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+  }
+
+  &__toggle {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: 1px solid rgba($light, .12);
+    border-radius: 50%;
+    color: $body-color;
+    background: var(--panel-tint);
+    -webkit-backdrop-filter: blur(var(--panel-blur));
+    backdrop-filter: blur(var(--panel-blur));
+    font: inherit;
+    cursor: pointer;
+
+    // Decorative icons; the button's accessible label describes its action.
+    &::before {
+      content: '';
+      box-sizing: border-box;
+      width: .8rem;
+      height: 1rem;
+      border-inline: .25rem solid currentColor;
+    }
+
+    &[data-paused="true"]::before {
+      width: 0;
+      height: 0;
+      margin-left: .15rem;
+      border: .55rem solid transparent;
+      border-right: 0;
+      border-left: .85rem solid currentColor;
+    }
+
+    &:hover { background: $surface; }
+    &:focus-visible { outline: 3px solid $link-color; outline-offset: 3px; }
+    &[hidden] { display: none; }
+  }
+}
+
+// Leave breathing room around the shared panels above the video.
+body.has-front-video main[role="main"] {
+  margin-top: 70vh;
+  padding-block: clamp(2rem, 6vh, 5rem);
+}
+
+// Content blocks added to the homepage inherit the same glass as node panels.
+body.has-front-video main[role="main"] .region-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  text-align: center;
+
+  > .block-block-content {
+    @extend .content-panel;
+  }
+
+  > .block {
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  // Node and Views blocks already render their own panel; let the region own
+  // spacing so their default panel margins do not add to the shared gap.
+  > .block .node--view-mode-full,
+  > .block .content-panel {
+    margin-block: 0;
+  }
+
+  h2, h3, p {
+    text-align: center;
+  }
+}
+
+.home-intro-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+
+  .btn {
+    margin: 0;
+  }
+
+  @include media-breakpoint-down(sm) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+body.has-front-video .node__title {
+  text-wrap: balance;
+}

@@ -1,0 +1,5 @@
+// Load theme overrides before Bootstrap's root CSS variables.
+// These variables must remain outside CKEditor's .ck-content scope.
+@import 'variables_drupal';
+@import 'variables_bootstrap';
+@import '../../../../themes/contrib/bootstrap5/scss/root';

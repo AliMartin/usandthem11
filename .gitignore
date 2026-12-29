@@ -12,6 +12,7 @@
 
 # Ignore libraries
 # /libraries
+/libraries/fitvids/
 
 # Ignore paths that may contain user-generated content
 /sites/*/files
@@ -65,3 +66,6 @@
 !/sync/*
 !/sites/default/settings.local.php
 /autoload_runtime.php
+# Track project-specific modules.
+!/modules/custom/
+!/modules/custom/**

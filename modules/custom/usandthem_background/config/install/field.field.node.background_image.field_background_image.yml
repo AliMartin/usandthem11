@@ -1,0 +1,40 @@
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_background_image
+    - node.type.background_image
+  module:
+    - image
+  enforced:
+    module:
+      - usandthem_background
+id: node.background_image.field_background_image
+field_name: field_background_image
+entity_type: node
+bundle: background_image
+label: 'Background photo'
+description: 'Use a high-quality photo, ideally at least 2560px wide. Keep the main subject near the centre for portrait mobile cropping. This is decorative; important information should also appear in page content.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: 'backgrounds/[date:custom:Y]'
+  file_extensions: 'jpg jpeg png webp'
+  max_filesize: '15 MB'
+  max_resolution: 3840x3840
+  min_resolution: 1200x800
+  alt_field: false
+  alt_field_required: false
+  title_field: false
+  title_field_required: false
+  default_image:
+    uuid: null
+    alt: ''
+    title: ''
+    width: null
+    height: null
+field_type: image
