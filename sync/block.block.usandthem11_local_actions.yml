@@ -1,0 +1,20 @@
+uuid: 1d2843e3-6321-4cb8-bf89-a0ad84e793ff
+langcode: en
+status: true
+dependencies:
+  theme:
+    - usandthem11
+_core:
+  default_config_hash: o91daiBp-b44dtIW-Ev1QWH98jNROYDie8XOs1OXaxk
+id: usandthem11_local_actions
+theme: usandthem11
+region: content
+weight: -3
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Primary admin actions'
+  label_display: '0'
+  provider: core
+visibility: {  }

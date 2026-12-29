@@ -1,0 +1,22 @@
+uuid: 70fcf8fb-07bb-4569-867c-783ccd6cb0ec
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - usandthem11
+_core:
+  default_config_hash: _8m23e1BKFg-7ETcrs_GPo7CSQx0FdECeXx_CkbR6VA
+id: usandthem11_help
+theme: usandthem11
+region: content
+weight: -4
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility: {  }

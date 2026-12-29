@@ -1,0 +1,22 @@
+uuid: 3d2dc6ec-6288-4fd5-a02e-e18389f845f8
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - usandthem11
+_core:
+  default_config_hash: w2zJ9qx2_1vG_b6EQAPpyA3095dn0zG66CAfQ5aKh90
+id: usandthem11_messages
+theme: usandthem11
+region: content
+weight: -7
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: Messages
+  label_display: '0'
+  provider: system
+visibility: {  }

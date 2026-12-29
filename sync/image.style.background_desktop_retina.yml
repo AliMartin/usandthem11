@@ -1,0 +1,15 @@
+uuid: 871009f8-5ad6-4eb5-8d9c-b197c4b10523
+langcode: en-gb
+status: true
+dependencies: {  }
+name: background_desktop_retina
+label: 'Background Desktop Retina'
+effects:
+  c5e8441f-c5a9-43de-acbf-6e8141ef3f4f:
+    uuid: c5e8441f-c5a9-43de-acbf-6e8141ef3f4f
+    id: image_scale_and_crop
+    weight: 0
+    data:
+      width: 2560
+      height: 1440
+      anchor: center-center

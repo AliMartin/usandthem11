@@ -1,0 +1,310 @@
+uuid: 1a3e8afa-f609-4d40-a061-8f7a8c0c7b61
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_show_city
+    - field.storage.node.field_show_country
+    - field.storage.node.field_show_date
+    - field.storage.node.field_show_tickets
+    - field.storage.node.field_show_venue
+    - node.type.show
+  module:
+    - datetime
+    - link
+    - node
+    - user
+id: shows
+label: Shows
+module: views
+description: ''
+tag: ''
+base_table: node_field_data
+base_field: nid
+display:
+  default:
+    id: default
+    display_title: Master
+    display_plugin: default
+    position: 0
+    display_options:
+      title: 'Pink Floyd tribute shows'
+      fields:
+        field_show_date:
+          id: field_show_date
+          table: node__field_show_date
+          field: field_show_date
+          entity_type: node
+          entity_field: field_show_date
+          plugin_id: field
+          label: Date
+          exclude: false
+          click_sort_column: value
+          type: datetime_custom
+          settings:
+            timezone_override: ''
+            date_format: 'l j F Y'
+        field_show_country:
+          id: field_show_country
+          table: node__field_show_country
+          field: field_show_country
+          entity_type: node
+          entity_field: field_show_country
+          plugin_id: field
+          label: Country
+          exclude: false
+          click_sort_column: value
+          type: string
+          settings: {  }
+        field_show_city:
+          id: field_show_city
+          table: node__field_show_city
+          field: field_show_city
+          entity_type: node
+          entity_field: field_show_city
+          plugin_id: field
+          label: Town/City
+          exclude: true
+          click_sort_column: value
+          type: string
+          settings: {  }
+        field_show_venue:
+          id: field_show_venue
+          table: node__field_show_venue
+          field: field_show_venue
+          entity_type: node
+          entity_field: field_show_venue
+          plugin_id: field
+          label: Venue
+          exclude: false
+          alter:
+            alter_text: true
+            text: '{{ field_show_venue }}, {{ field_show_city }}'
+            make_link: false
+          click_sort_column: value
+          type: string
+          settings: {  }
+        field_show_tickets:
+          id: field_show_tickets
+          table: node__field_show_tickets
+          field: field_show_tickets
+          entity_type: node
+          entity_field: field_show_tickets
+          plugin_id: field
+          label: Tickets
+          exclude: false
+          alter:
+            alter_text: true
+            text: 'Buy now'
+            make_link: true
+            path: '{{ field_show_tickets__uri }}'
+            absolute: false
+            external: true
+            alt: 'Buy now (opens in a new window)'
+            rel: 'noopener noreferrer'
+            link_class: 'btn btn-primary show-ticket'
+            target: _blank
+          click_sort_column: uri
+          type: link
+          settings:
+            trim_length: 0
+            url_only: true
+            url_plain: true
+            rel: 'noopener noreferrer'
+            target: _blank
+            title: Tickets
+      pager:
+        type: none
+        options:
+          offset: 0
+      access:
+        type: perm
+        options:
+          perm: 'access content'
+      cache:
+        type: none
+      empty:
+        area_text_custom:
+          id: area_text_custom
+          table: views
+          field: area_text_custom
+          plugin_id: text_custom
+          empty: true
+          content: '<p>Sorry but there aren’t any shows right now. Follow us at <a href="https://www.facebook.com/usandthem.live">facebook.com/usandthem.live</a> and be the first to know when we have some more shows confirmed.</p>'
+      sorts:
+        field_show_date_value:
+          id: field_show_date_value
+          table: node__field_show_date
+          field: field_show_date_value
+          plugin_id: datetime
+          order: ASC
+        nid:
+          id: nid
+          table: node_field_data
+          field: nid
+          plugin_id: standard
+          order: ASC
+      filters:
+        status:
+          id: status
+          table: node_field_data
+          field: status
+          entity_type: node
+          entity_field: status
+          plugin_id: boolean
+          value: '1'
+        type:
+          id: type
+          table: node_field_data
+          field: type
+          entity_type: node
+          entity_field: type
+          plugin_id: bundle
+          value:
+            show: show
+      style:
+        type: table
+        options:
+          columns:
+            field_show_date: field_show_date
+            field_show_country: field_show_country
+            field_show_venue: field_show_venue
+            field_show_tickets: field_show_tickets
+          default: '-1'
+          info:
+            field_show_date:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            field_show_country:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            field_show_venue:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            field_show_tickets:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+          sticky: false
+          empty_table: false
+          responsive: false
+      row:
+        type: fields
+      query:
+        type: views_query
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - 'user.node_grants:view'
+        - user.permissions
+      tags:
+        - 'config:field.storage.node.field_show_city'
+        - 'config:field.storage.node.field_show_country'
+        - 'config:field.storage.node.field_show_date'
+        - 'config:field.storage.node.field_show_tickets'
+        - 'config:field.storage.node.field_show_venue'
+  block_1:
+    id: block_1
+    display_title: 'Next five shows'
+    display_plugin: block
+    position: 2
+    display_options:
+      title: 'Upcoming shows'
+      pager:
+        type: some
+        options:
+          offset: 0
+          items_per_page: 5
+      filters:
+        status:
+          id: status
+          table: node_field_data
+          field: status
+          entity_type: node
+          entity_field: status
+          plugin_id: boolean
+          value: '1'
+        type:
+          id: type
+          table: node_field_data
+          field: type
+          entity_type: node
+          entity_field: type
+          plugin_id: bundle
+          value:
+            show: show
+        field_show_date_value:
+          id: field_show_date_value
+          table: node__field_show_date
+          field: field_show_date_value
+          plugin_id: datetime
+          operator: '>='
+          value:
+            min: ''
+            max: ''
+            value: today
+            type: offset
+          group: 1
+      filter_groups:
+        operator: AND
+        groups:
+          1: AND
+      defaults:
+        title: false
+        pager: false
+        filters: false
+        filter_groups: false
+      display_extenders: {  }
+      block_description: 'Next five shows'
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - 'user.node_grants:view'
+        - user.permissions
+      tags:
+        - 'config:field.storage.node.field_show_city'
+        - 'config:field.storage.node.field_show_country'
+        - 'config:field.storage.node.field_show_date'
+        - 'config:field.storage.node.field_show_tickets'
+        - 'config:field.storage.node.field_show_venue'
+  page_1:
+    id: page_1
+    display_title: 'All shows'
+    display_plugin: page
+    position: 1
+    display_options:
+      display_extenders: {  }
+      path: shows
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - 'user.node_grants:view'
+        - user.permissions
+      tags:
+        - 'config:field.storage.node.field_show_city'
+        - 'config:field.storage.node.field_show_country'
+        - 'config:field.storage.node.field_show_date'
+        - 'config:field.storage.node.field_show_tickets'
+        - 'config:field.storage.node.field_show_venue'

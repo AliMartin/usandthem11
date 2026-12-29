@@ -1,0 +1,23 @@
+uuid: b2d7b1c2-d881-4112-af73-0993d87848d4
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - image.style.article_inline
+    - image.style.article_inline_retina
+    - image.style.article_inline_small
+id: article_inline
+label: 'Article inline images'
+image_style_mappings:
+  -
+    image_mapping_type: sizes
+    image_mapping:
+      sizes: '(min-width: 1200px) 928px, (min-width: 992px) 864px, (min-width: 768px) 624px, calc(100vw - 4rem)'
+      sizes_image_styles:
+        - article_inline_small
+        - article_inline
+        - article_inline_retina
+    breakpoint_id: responsive_image.viewport_sizing
+    multiplier: 1x
+breakpoint_group: responsive_image
+fallback_image_style: article_inline

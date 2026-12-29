@@ -1,0 +1,28 @@
+uuid: 261db313-26b4-4c17-ace2-b4c3b96ad899
+langcode: en-gb
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:ca803bee-454c-4194-b005-fc74d120a6ae'
+  module:
+    - block_content
+    - system
+  theme:
+    - usandthem11
+id: usandthem11_rogerwaterspresentslegacy
+theme: usandthem11
+region: content
+weight: -1
+provider: null
+plugin: 'block_content:ca803bee-454c-4194-b005-fc74d120a6ae'
+settings:
+  id: 'block_content:ca803bee-454c-4194-b005-fc74d120a6ae'
+  label: 'Roger Waters presents Legacy'
+  label_display: visible
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

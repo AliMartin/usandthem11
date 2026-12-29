@@ -1,0 +1,15 @@
+uuid: 18ee7239-a3c7-489f-8d37-533776ca251e
+langcode: en-gb
+status: true
+dependencies: {  }
+name: background_mobile_retina
+label: 'Background Mobile Retina'
+effects:
+  0c01829e-6620-4521-8a66-d857f875050d:
+    uuid: 0c01829e-6620-4521-8a66-d857f875050d
+    id: image_scale_and_crop
+    weight: 0
+    data:
+      width: 1200
+      height: 1800
+      anchor: center-center

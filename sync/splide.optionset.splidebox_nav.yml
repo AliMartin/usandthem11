@@ -1,0 +1,47 @@
+uuid: 836cbf00-2ec2-41c0-bd5d-78b4e1af3063
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - splidebox
+_core:
+  default_config_hash: O5QvVFidYzEYGXXhuqxNsGQrouu5Zp79XYlkhy8VZjs
+id: splidebox_nav
+name: splidebox_nav
+weight: -1
+label: 'Splidebox: nav'
+group: nav
+skin: sbox-nav
+breakpoint: 2
+optimized: true
+options:
+  settings:
+    rewind: true
+    rewindByDrag: true
+    perPage: 21
+    clones: 1
+    cloneStatus: false
+    focus: center
+    arrows: 'false'
+    pagination: 'false'
+    keyboard: global
+    slideFocus: true
+    isNavigation: true
+  breakpoints:
+    -
+      breakpoint: 769
+      unsplide: false
+      settings:
+        perPage: 7
+        focus: center
+        arrows: 'false'
+        pagination: 'false'
+    -
+      breakpoint: 481
+      unsplide: false
+      settings:
+        perPage: 5
+        focus: center
+        arrows: 'false'
+        pagination: 'false'

@@ -1,0 +1,32 @@
+uuid: d2d7f04e-1793-4911-b0cf-cae2857c1d97
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.article_teaser_image
+    - field.field.media.image.field_media_image
+    - image.style.medium
+    - media.type.image
+  module:
+    - image
+id: media.image.article_teaser_image
+targetEntityType: media
+bundle: image
+mode: article_teaser_image
+content:
+  field_media_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: medium
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 6
+    region: content
+hidden:
+  created: true
+  name: true
+  thumbnail: true
+  uid: true

@@ -1,0 +1,33 @@
+uuid: 7276feec-ff85-4537-8dcd-d36fec22d300
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - field.field.node.background_image.field_background_image
+    - image.style.large
+    - node.type.background_image
+  module:
+    - image
+    - user
+id: node.background_image.default
+targetEntityType: node
+bundle: background_image
+mode: default
+content:
+  field_background_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: large
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

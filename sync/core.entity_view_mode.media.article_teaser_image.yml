@@ -1,0 +1,11 @@
+uuid: 36dcdcda-141f-4cb8-9be9-713025595c87
+langcode: en-gb
+status: true
+dependencies:
+  module:
+    - media
+id: media.article_teaser_image
+label: 'Article Teaser Image'
+description: null
+targetEntityType: media
+cache: true

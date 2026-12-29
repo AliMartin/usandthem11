@@ -1,0 +1,15 @@
+uuid: a0bbb7d3-fa4e-4086-892e-9580d9e399fc
+langcode: en-gb
+status: true
+dependencies: {  }
+name: gallery_thumbnail
+label: 'Gallery: thumbnail'
+effects:
+  e355860c-9390-48e6-84f9-80ca59e5ceca:
+    uuid: e355860c-9390-48e6-84f9-80ca59e5ceca
+    id: image_scale_and_crop
+    weight: 0
+    data:
+      width: 180
+      height: 120
+      anchor: center-center

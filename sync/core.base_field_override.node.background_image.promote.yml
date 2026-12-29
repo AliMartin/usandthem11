@@ -1,0 +1,22 @@
+uuid: 36c896f6-d1b5-4a78-8217-a17dde0f6f35
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - node.type.background_image
+id: node.background_image.promote
+field_name: promote
+entity_type: node
+bundle: background_image
+label: Promoted
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

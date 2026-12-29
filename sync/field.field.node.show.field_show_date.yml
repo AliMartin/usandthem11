@@ -1,0 +1,21 @@
+uuid: b6a9587c-43b1-4e07-b050-df2a3f2802ec
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_show_date
+    - node.type.show
+  module:
+    - datetime
+id: node.show.field_show_date
+field_name: field_show_date
+entity_type: node
+bundle: show
+label: Date
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

@@ -1,0 +1,21 @@
+uuid: d6fd4ef3-a1bf-4253-9302-0a52cf0d6935
+langcode: en-gb
+status: true
+dependencies: {  }
+name: article_inline_retina
+label: 'Article inline (1920px)'
+effects:
+  b3ff020d-b49e-455a-875a-3357a2f2904e:
+    uuid: b3ff020d-b49e-455a-875a-3357a2f2904e
+    id: image_scale
+    weight: 0
+    data:
+      width: 1920
+      height: null
+      upscale: false
+  828d1b12-8743-4d41-a470-08cec89c2930:
+    uuid: 828d1b12-8743-4d41-a470-08cec89c2930
+    id: image_convert_avif
+    weight: 1
+    data:
+      extension: webp

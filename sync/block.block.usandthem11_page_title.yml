@@ -1,0 +1,20 @@
+uuid: 41ce899c-6601-4ce6-aeaa-8da5bce4d900
+langcode: en
+status: true
+dependencies:
+  theme:
+    - usandthem11
+_core:
+  default_config_hash: PXqahoEGAWTVJkrPi9mGCZXnDue2v21i4hOyw8F3LQU
+id: usandthem11_page_title
+theme: usandthem11
+region: content
+weight: -6
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Page title'
+  label_display: '0'
+  provider: core
+visibility: {  }

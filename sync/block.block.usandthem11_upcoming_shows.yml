@@ -1,0 +1,29 @@
+uuid: eae9acf2-8cc8-4964-baa0-8e5bf157a41f
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - views.view.shows
+  module:
+    - system
+    - views
+  theme:
+    - usandthem11
+id: usandthem11_upcoming_shows
+theme: usandthem11
+region: content
+weight: 0
+provider: null
+plugin: 'views_block:shows-block_1'
+settings:
+  id: 'views_block:shows-block_1'
+  label: 'Upcoming shows'
+  label_display: '0'
+  provider: views
+  views_label: ''
+  items_per_page: null
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

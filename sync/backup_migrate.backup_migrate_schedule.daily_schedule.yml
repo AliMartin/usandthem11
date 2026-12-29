@@ -1,0 +1,17 @@
+uuid: 95d1d799-fd25-48a1-83e6-d9f2a00753e8
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: VqT7mBwrCpIxmVPZeHwb0iA2GlSDpfjEPsDKHxdhWSY
+id: daily_schedule
+label: 'Daily Schedule'
+enabled: true
+keep: 100
+encrypt: false
+encrypt_password: ''
+period: 86400
+cron: null
+source_id: default_db
+destination_id: private_files
+settings_profile_id: null

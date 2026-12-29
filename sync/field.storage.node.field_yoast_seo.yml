@@ -1,0 +1,19 @@
+uuid: f685237a-70ef-4e55-a28e-22cebf8baf7b
+langcode: en-gb
+status: true
+dependencies:
+  module:
+    - node
+    - yoast_seo
+id: node.field_yoast_seo
+field_name: field_yoast_seo
+entity_type: node
+type: yoast_seo
+settings: {  }
+module: yoast_seo
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

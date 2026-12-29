@@ -1,0 +1,14 @@
+_core:
+  default_config_hash: ijfbzDTN4CbE7Sr-6ubWzy_t1vH4OtU1doNCLssVz-4
+langcode: en-gb
+uuid: 270fca42-5757-4329-bad1-c087574294ad
+name: 'Us and Them'
+mail: noreply@usandthem.live
+slogan: 'Featuring Durga McBroom'
+page:
+  403: /access-denied
+  404: /page-not-found
+  front: /node/3
+weight_select_max: 100
+default_langcode: en-gb
+mail_notification: null

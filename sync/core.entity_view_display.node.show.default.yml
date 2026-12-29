@@ -1,0 +1,67 @@
+uuid: 21c8ee66-ab6a-4043-a5b7-0d53633f446c
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - field.field.node.show.field_show_city
+    - field.field.node.show.field_show_country
+    - field.field.node.show.field_show_date
+    - field.field.node.show.field_show_tickets
+    - field.field.node.show.field_show_venue
+    - node.type.show
+  module:
+    - user
+id: node.show.default
+targetEntityType: node
+bundle: show
+mode: default
+content:
+  field_show_city:
+    type: string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_show_country:
+    type: string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_show_date:
+    type: datetime_default
+    label: above
+    settings:
+      timezone_override: ''
+      format_type: custom
+      date_format: 'D j M Y'
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_show_tickets:
+    type: link
+    label: above
+    settings:
+      trim_length: 0
+      url_only: false
+      url_plain: false
+      rel: 'noopener noreferrer'
+      target: _blank
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  field_show_venue:
+    type: string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

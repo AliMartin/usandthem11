@@ -1,0 +1,27 @@
+uuid: 4e3e7a63-89b7-48b3-9dcd-169d343b8bf0
+langcode: en-gb
+status: true
+dependencies:
+  module:
+    - system
+    - usandthem_video
+  theme:
+    - usandthem11
+_core:
+  default_config_hash: YYd9oYm1l4IV096VofA7m6vKz7f4z6nwDV7jKGZ37j8
+id: usandthem11_home_video
+theme: usandthem11
+region: header
+weight: -20
+provider: null
+plugin: usandthem_home_video
+settings:
+  id: usandthem_home_video
+  label: 'Homepage background video'
+  label_display: '0'
+  provider: usandthem_video
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

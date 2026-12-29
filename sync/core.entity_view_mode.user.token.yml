@@ -1,0 +1,11 @@
+uuid: cb3b6ee5-7ac6-4dcf-bbba-8f2e172026ae
+langcode: en-gb
+status: true
+dependencies:
+  module:
+    - user
+id: user.token
+label: Token
+description: null
+targetEntityType: user
+cache: true

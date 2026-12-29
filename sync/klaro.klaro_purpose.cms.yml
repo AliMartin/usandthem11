@@ -1,0 +1,10 @@
+uuid: 1653860a-07da-4db6-9e5f-e748324c3c57
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 3j5wXqDkwDxjQzmBncu4QboNV0z9hzVwJug3j5IpigQ
+id: cms
+label: Functional
+description: ''
+weight: -1

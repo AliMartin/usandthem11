@@ -1,0 +1,22 @@
+uuid: 9db70364-7a67-4d40-9d7f-a1828c825480
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - usandthem11
+_core:
+  default_config_hash: HO7s9Bma0IrUqOXmrkEqp-TCmmx3ApZjhyAidI2QIB4
+id: usandthem11_content
+theme: usandthem11
+region: content
+weight: -2
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }

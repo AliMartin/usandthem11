@@ -1,0 +1,15 @@
+uuid: d2444967-0dc4-469f-9da3-8d8e2bf6ae1c
+langcode: en-gb
+status: true
+dependencies: {  }
+name: background_desktop
+label: 'Background Desktop'
+effects:
+  60ff037a-13f3-4a75-8585-77200e6c3ec6:
+    uuid: 60ff037a-13f3-4a75-8585-77200e6c3ec6
+    id: image_scale_and_crop
+    weight: 0
+    data:
+      width: 1920
+      height: 1080
+      anchor: center-center

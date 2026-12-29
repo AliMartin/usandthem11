@@ -1,0 +1,15 @@
+uuid: 15fb2f02-7090-473e-a0aa-2e2e19ac8fca
+langcode: en-gb
+status: true
+dependencies: {  }
+name: gallery_large
+label: 'Gallery: large (uncropped)'
+effects:
+  67c19a4b-89ae-4bd1-9607-974f44e69120:
+    uuid: 67c19a4b-89ae-4bd1-9607-974f44e69120
+    id: image_scale
+    weight: 0
+    data:
+      width: 1800
+      height: 1200
+      upscale: false

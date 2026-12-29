@@ -1,0 +1,27 @@
+uuid: 2adeb4c5-ea49-4287-bed0-6e9a4982984c
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.main
+  module:
+    - system
+  theme:
+    - usandthem11
+_core:
+  default_config_hash: g6-nYL0WMNWtZK2xeCFKFybPu3xzMWzaSGdFbJjxS_E
+id: usandthem11_main_navigation
+theme: usandthem11
+region: nav_main
+weight: 0
+provider: null
+plugin: 'system_menu_block:main'
+settings:
+  id: 'system_menu_block:main'
+  label: 'Main navigation'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: true
+visibility: {  }

@@ -1,0 +1,21 @@
+uuid: 9582553b-6eec-43e1-b77f-718aa83ab70d
+langcode: en-gb
+status: true
+dependencies: {  }
+name: article_inline_small
+label: 'Article inline (480px)'
+effects:
+  37ab45e8-2bda-418f-a88d-c486d4246a01:
+    uuid: 37ab45e8-2bda-418f-a88d-c486d4246a01
+    id: image_scale
+    weight: 0
+    data:
+      width: 480
+      height: null
+      upscale: false
+  ec14c66a-2a11-404d-a0be-77ebedd5d45b:
+    uuid: ec14c66a-2a11-404d-a0be-77ebedd5d45b
+    id: image_convert_avif
+    weight: 1
+    data:
+      extension: webp

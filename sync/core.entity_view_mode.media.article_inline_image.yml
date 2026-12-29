@@ -1,0 +1,11 @@
+uuid: 2a30dbfc-9474-4577-aaca-152fb79a7d41
+langcode: en-gb
+status: true
+dependencies:
+  module:
+    - media
+id: media.article_inline_image
+label: 'Article inline image'
+description: null
+targetEntityType: media
+cache: true

@@ -1,0 +1,44 @@
+uuid: e38a46d0-17f8-493c-af98-6dd54a2c95fd
+langcode: en-gb
+status: true
+dependencies: {  }
+id: gallery_thumbnails
+name: gallery_thumbnails
+weight: 0
+label: 'Gallery: thumbnails'
+group: nav
+skin: asnavfor
+breakpoint: 2
+optimized: true
+options:
+  settings:
+    type: slide
+    rewind: true
+    perPage: 8
+    perMove: 1
+    focus: center
+    gap: 12px
+    arrows: 'false'
+    pagination: 'false'
+    autoplay: false
+    keyboard: focused
+    drag: 'true'
+    slideFocus: true
+    isNavigation: true
+  breakpoints:
+    -
+      breakpoint: 991
+      unsplide: false
+      settings:
+        perPage: 5
+        gap: 8px
+        arrows: 'false'
+        pagination: 'false'
+    -
+      breakpoint: 575
+      unsplide: false
+      settings:
+        perPage: 3
+        gap: 8px
+        arrows: 'false'
+        pagination: 'false'

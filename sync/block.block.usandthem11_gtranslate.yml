@@ -1,0 +1,20 @@
+uuid: f9cfdb4f-570d-40c9-b05a-64dd449f7b48
+langcode: en-gb
+status: true
+dependencies:
+  module:
+    - gtranslate
+  theme:
+    - usandthem11
+id: usandthem11_gtranslate
+theme: usandthem11
+region: header
+weight: 0
+provider: null
+plugin: gtranslate_block
+settings:
+  id: gtranslate_block
+  label: GTranslate
+  label_display: '0'
+  provider: gtranslate
+visibility: {  }

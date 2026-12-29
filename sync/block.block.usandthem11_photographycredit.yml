@@ -1,0 +1,28 @@
+uuid: af65d14f-b3ff-49e0-9739-b023a726f394
+langcode: en-gb
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:41cf7fea-a434-4389-a376-1f3ee360ad44'
+  module:
+    - block_content
+    - system
+  theme:
+    - usandthem11
+id: usandthem11_photographycredit
+theme: usandthem11
+region: content
+weight: 2
+provider: null
+plugin: 'block_content:41cf7fea-a434-4389-a376-1f3ee360ad44'
+settings:
+  id: 'block_content:41cf7fea-a434-4389-a376-1f3ee360ad44'
+  label: 'With thanks to Fabian Vogl'
+  label_display: visible
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

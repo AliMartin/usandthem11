@@ -1,0 +1,32 @@
+uuid: 26ed86d1-cef3-4501-b9dd-0a4336a96b92
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.article_inline_image
+    - field.field.media.image.field_media_image
+    - media.type.image
+    - responsive_image.styles.article_inline
+  module:
+    - responsive_image
+id: media.image.article_inline_image
+targetEntityType: media
+bundle: image
+mode: article_inline_image
+content:
+  field_media_image:
+    type: responsive_image
+    label: hidden
+    settings:
+      responsive_image_style: article_inline
+      image_link: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  created: true
+  name: true
+  thumbnail: true
+  uid: true

@@ -1,0 +1,25 @@
+uuid: 82ca0258-a504-49eb-8c54-c20d7295203b
+langcode: en-gb
+status: true
+dependencies: {  }
+id: gallery_main
+name: gallery_main
+weight: 0
+label: 'Gallery: main image'
+group: main
+skin: default
+breakpoint: 0
+optimized: true
+options:
+  settings:
+    type: slide
+    rewind: true
+    rewindByDrag: true
+    speed: 350
+    perPage: 1
+    perMove: 1
+    arrows: 'true'
+    pagination: 'false'
+    autoplay: false
+    keyboard: focused
+    drag: 'true'

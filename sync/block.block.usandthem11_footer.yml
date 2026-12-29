@@ -1,0 +1,27 @@
+uuid: e1768146-108e-4f0b-b5a9-4f29edd52728
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.footer
+  module:
+    - system
+  theme:
+    - usandthem11
+_core:
+  default_config_hash: RFIMGVRd-VZGfmWP4-Qx3k6nmoMbv9T-C0WqWPkiH_0
+id: usandthem11_footer
+theme: usandthem11
+region: footer
+weight: -6
+provider: null
+plugin: 'system_menu_block:footer'
+settings:
+  id: 'system_menu_block:footer'
+  label: Footer
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility: {  }

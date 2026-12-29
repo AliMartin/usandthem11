@@ -1,0 +1,11 @@
+uuid: 5788a7eb-21af-40c4-9726-a8b51253679e
+langcode: en-gb
+status: true
+dependencies:
+  module:
+    - media
+id: media.article_image
+label: 'Article Image'
+description: null
+targetEntityType: media
+cache: true

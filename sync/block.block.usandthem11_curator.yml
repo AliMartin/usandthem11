@@ -1,0 +1,28 @@
+uuid: ca97f7ff-a0b9-42ad-b467-f121b7970467
+langcode: en-gb
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:6cd6bbeb-380e-4647-a0b7-e964730e45e6'
+  module:
+    - block_content
+    - system
+  theme:
+    - usandthem11
+id: usandthem11_curator
+theme: usandthem11
+region: content
+weight: 1
+provider: null
+plugin: 'block_content:6cd6bbeb-380e-4647-a0b7-e964730e45e6'
+settings:
+  id: 'block_content:6cd6bbeb-380e-4647-a0b7-e964730e45e6'
+  label: 'Follow us on Facebook '
+  label_display: visible
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

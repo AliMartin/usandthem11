@@ -1,0 +1,23 @@
+uuid: 89da0d26-5056-4296-b316-bd75327dfecf
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - node.type.show
+  module:
+    - node
+id: show
+label: 'Show: date, venue and city'
+type: 'canonical_entities:node'
+pattern: '/show/[node:field_show_date:date:custom:Y-m-d]/[node:field_show_venue]-[node:field_show_city]'
+selection_criteria:
+  show_type:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      show: show
+selection_logic: and
+weight: -5
+relationships: {  }

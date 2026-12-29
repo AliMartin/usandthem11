@@ -1,0 +1,11 @@
+uuid: 61053295-274e-4c12-9ea8-4f4bb2c5bf46
+langcode: en-gb
+status: true
+dependencies: {  }
+name: Gallery
+type: gallery
+description: 'An image gallery with thumbnail navigation and full-screen viewing.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

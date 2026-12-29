@@ -1,0 +1,15 @@
+uuid: 68843c23-11ea-497d-a8f9-85b08e167c83
+langcode: en-gb
+status: true
+dependencies: {  }
+name: background_mobile
+label: 'Background Mobile'
+effects:
+  ff10b6b8-750c-4cc9-a427-b2e65625f208:
+    uuid: ff10b6b8-750c-4cc9-a427-b2e65625f208
+    id: image_scale_and_crop
+    weight: 0
+    data:
+      width: 900
+      height: 1400
+      anchor: center-center

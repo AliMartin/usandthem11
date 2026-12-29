@@ -1,0 +1,36 @@
+uuid: 6e40aa65-9e6a-49e3-af13-da2b739de05f
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - image.style.background_desktop
+    - image.style.background_desktop_retina
+    - image.style.background_mobile
+    - image.style.background_mobile_retina
+  theme:
+    - usandthem11
+id: site_background
+label: 'Site background'
+image_style_mappings:
+  -
+    image_mapping_type: image_style
+    image_mapping: background_desktop
+    breakpoint_id: usandthem11.background.desktop
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: background_desktop_retina
+    breakpoint_id: usandthem11.background.desktop
+    multiplier: 2x
+  -
+    image_mapping_type: image_style
+    image_mapping: background_mobile
+    breakpoint_id: usandthem11.background.mobile
+    multiplier: 1x
+  -
+    image_mapping_type: image_style
+    image_mapping: background_mobile_retina
+    breakpoint_id: usandthem11.background.mobile
+    multiplier: 2x
+breakpoint_group: usandthem11.background
+fallback_image_style: background_desktop

@@ -1,0 +1,22 @@
+uuid: c689dc90-6211-4e0d-a16d-6042da048ac5
+langcode: en
+status: true
+dependencies:
+  theme:
+    - usandthem11
+_core:
+  default_config_hash: RIq0yTlJzJ3JJ0SkAWLEjx9Xy1mR_Cj3S594hOx6MYk
+id: usandthem11_local_tasks
+theme: usandthem11
+region: content
+weight: -5
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: Tabs
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }
