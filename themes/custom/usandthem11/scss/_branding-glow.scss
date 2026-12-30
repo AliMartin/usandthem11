@@ -1,0 +1,42 @@
+// Animate only the visible branding text, preserving the link's accessible name.
+@property --uat-brand-hue {
+  syntax: '<number>';
+  initial-value: 0;
+  inherits: false;
+}
+
+#block-usandthem11-branding .site-title-text {
+  display: inline-block;
+  color: $light;
+
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    --uat-brand-hue: 0;
+    background-image: linear-gradient(
+      90deg,
+      hsl(calc(var(--uat-brand-hue) * 1turn), 95%, 65%),
+      hsl(calc(var(--uat-brand-hue) * 1turn + 90deg), 95%, 65%)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    // A CSS glow avoids depending on an external SVG filter definition.
+    filter: drop-shadow(0 0 .18rem rgba($primary, .45))
+      drop-shadow(0 0 .45rem rgba($link-color, .25));
+    animation: uat-brand-glow 16s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+
+  @media (forced-colors: active) {
+    background: none;
+    color: LinkText;
+    filter: none;
+    animation: none;
+  }
+}
+
+@keyframes uat-brand-glow {
+  to { --uat-brand-hue: 1; }
+}

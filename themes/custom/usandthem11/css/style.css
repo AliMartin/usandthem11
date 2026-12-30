@@ -14127,4 +14127,44 @@ body.contact-page main[role=main] {
   }
 }
 
+@property --uat-brand-hue {
+  syntax: "<number>";
+  initial-value: 0;
+  inherits: false;
+}
+#block-usandthem11-branding .site-title-text {
+  display: inline-block;
+  color: #e9e7ee;
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  #block-usandthem11-branding .site-title-text {
+    --uat-brand-hue: 0;
+    background-image: linear-gradient(90deg, hsl(calc(var(--uat-brand-hue) * 1turn), 95%, 65%), hsl(calc(var(--uat-brand-hue) * 1turn + 90deg), 95%, 65%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 0.18rem rgba(229, 0, 125, 0.45)) drop-shadow(0 0 0.45rem rgba(255, 128, 189, 0.25));
+    animation: uat-brand-glow 16s linear infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #block-usandthem11-branding .site-title-text {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  #block-usandthem11-branding .site-title-text {
+    background: none;
+    color: LinkText;
+    filter: none;
+    animation: none;
+  }
+}
+
+@keyframes uat-brand-glow {
+  to {
+    --uat-brand-hue: 1;
+  }
+}
+
 /*# sourceMappingURL=style.css.map */
