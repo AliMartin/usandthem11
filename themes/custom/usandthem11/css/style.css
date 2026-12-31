@@ -13182,6 +13182,10 @@ footer[role=contentinfo] .wrapper,
   text-align: center;
 }
 
+#footer-upper h2, #footer-upper .h2 {
+  margin-bottom: 15px;
+}
+
 #social-media-links {
   display: flex;
   justify-content: center;

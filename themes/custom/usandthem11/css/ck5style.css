@@ -12392,6 +12392,9 @@ a > .ck-content code {
   margin-inline: auto;
   text-align: center;
 }
+.ck-content #footer-upper h2, .ck-content #footer-upper .h2 {
+  margin-bottom: 15px;
+}
 .ck-content #social-media-links {
   display: flex;
   justify-content: center;
